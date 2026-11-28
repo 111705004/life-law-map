@@ -67,7 +67,7 @@ a.back{display:inline-block;color:#111;background:var(--warn);border:3px solid #
 <script>
 // ---------- 模擬資料（固定亂數種子產生，非真實） ----------
 let seed = 20261128; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const LINES = { A: { name: '群組裡的烏龜', scenes: ['A-tease', 'A-group', 'A-bench', 'A-court', 'A-victim', 'A-counsel'] }, B: { name: '只給你看', scenes: ['B-school', 'B-pajama', 'B-friend', 'B-prove', 'B-mom'] }, C: { name: '只等你今天', scenes: ['C-school', 'C-secret', 'C-invite', 'C-feel'] } };
+const LINES = { A: { name: '截圖之後', scenes: ['A-tease', 'A-group', 'A-bench', 'A-court', 'A-victim', 'A-counsel'] }, D: { name: '我只是想挽回', scenes: ['D-chase', 'D-victim'] }, B: { name: '只給你看', scenes: ['B-school', 'B-pajama', 'B-friend', 'B-prove', 'B-mom'] }, C: { name: '只等你今天', scenes: ['C-school', 'C-secret', 'C-invite', 'C-feel'] } };
 const SIM = {};
 for (const k in LINES) {
   const n = 180 + Math.floor(rnd() * 140);
@@ -80,7 +80,8 @@ for (const k in LINES) {
   SIM[k].skip = SIM[k].qs.reduce((a, b) => (a.answered < b.answered ? a : b));
 }
 const INSIGHT = {
-  A: ['「班群被 tag」中，跟著嘲笑的選項比例偏高：可考慮在這題前增加旁觀者視角，或加入「一句安全的停止」示範。', '「輔導老師問你做了什麼」較多人選擇淡化成「開玩笑」：可討論「玩笑與傷害」的判斷，強調要看對方感受、次數與參與人數。', '被針對者那一題，「暫時不說」並不少見：教材應持續強調沉默不是答錯，並把求助入口放在更顯眼的位置。'],
+  A: ['「群組裡的截圖」中，選擇「再轉到班群」的比例偏高：可加強「私人對話不等於可以公開」與停止轉傳的練習。', '「輔導老師問你做了什麼」較多人淡化成「開玩笑」：可討論玩笑與傷害的差別。', '被轉傳者那一題，「暫時不說」並不少見：教材應持續強調沉默不是答錯，並把求助入口放在更顯眼的位置。'],
+  D: ['「不接受分手的一方」選擇繼續傳訊或守候的比例：可在課堂討論「我的追求，可能是你的恐懼」。', '「被聯絡的一方」選擇單獨見面談清楚的比例：教材可強化分手階段的安全提醒。'],
   B: ['「Leo 要你證明」需要多輪才拒絕的比例不低：可加強「情緒勒索話術」的辨識練習。', '「雅婷問你怎麼了」選擇隱瞞的比例：可設計同儕支持的延伸活動，讓學生練習怎麼開口。', '求助資訊開啟率偏低：可測試把求助按鈕放到威脅情節中，觀察是否更常被打開。'],
   C: ['「星星要你保密」答應的比例偏高：可在課堂討論「好的祕密與不好的祕密」。', '「邀約」中選擇帶朋友或先問家人的人數：可作為正向示範，在教材中被看見。', '最後一題的子群組樣本數不足 30，已依揭露門檻隱藏。'],
 };

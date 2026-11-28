@@ -416,10 +416,10 @@ body{letter-spacing:.02em}
 <div id="menu"><div class="in">
   <div class="eyebrow">NextWave AI 法創黑客松・Demo</div>
   <h1>人生法律地圖<br><span>交友篇</span></h1>
-  <p class="lead">在虛構的校園交友情境裡做選擇：看見行為可能帶來的影響，從不同角色理解同一件事，練習尊重界線、辨識風險與求助。走完一條線，帶走一張只屬於這次練習的提醒小卡。</p>
+  <p class="lead">在虛構的校園情感與交友情境裡做選擇：看見行為可能帶來的影響，從不同角色理解同一件事，練習尊重界線、辨識風險與求助。走完一條線，帶走一張只屬於這次練習的提醒小卡。</p>
   <div id="storyList"></div>
   <div class="menuLinks"><button class="aiLink" id="menuAI">🤖 AI 在這裡做什麼？</button><a class="aiLink" href="analysis.html">📊 教育者分析頁（模擬資料）</a></div>
-  <div class="status"><span class="st done">已完成</span>三條情境線・多視角（起鬨者／被針對者）・審定回饋・個人提醒小卡・求助入口
+  <div class="status"><span class="st done">已完成</span>核心關卡（轉傳者／被轉傳者）・跟騷延伸分支（行為人／被聯絡者／朋友）・兩個短情境・審定回饋・個人小卡・求助入口
   <br><span class="st sim">模擬</span>教育者彙總分析頁　<span class="st done">已完成</span>AI 封閉選材（持展示通行碼時由 Claude 挑選；沒有通行碼用固定規則）</div>
   <div class="foot">校園、校名、人物與事件皆為虛構；情節結果是可能性，不是對真實個案的預言。法律說明皆為待法律成員審定之示範文字 🔍<br>不需要輸入任何文字或個人資料，網站不保存你的選擇。使用展示通行碼時，只有「選項代碼」會送到 AI 服務（Anthropic）組合小卡。右上角隨時有求助入口。</div>
 </div></div>
@@ -455,10 +455,13 @@ body{letter-spacing:.02em}
 <aside id="help">
   <div style="display:flex;align-items:center"><h2>你不用一個人處理</h2><button class="btn" id="helpClose">✕</button></div>
   <p class="note">這是練習用的虛構情境。如果你現在真的遇到類似的事：</p>
-  <div class="item"><b>👨‍👩‍👧 先找信任的大人</b><p>家長、導師、輔導老師，或你信任的其他大人。可以這樣開口：「我想跟你說一件事，我需要幫忙。」</p></div>
-  <div class="item"><b>🏫 學校受理窗口</b><p>學務處、輔導處，或學校公告的申訴／受理管道。<span class="review">🔍 待核對</span></p></div>
-  <div class="item"><b>📲 平台檢舉、保留證據</b><p>使用檢舉與封鎖功能，截圖保存對話。被威脅時不要再傳任何東西，也不要轉傳別人的影像。</p></div>
-  <div class="item em"><b>🚨 如果有立即危險</b><p>先離開到有人、燈亮的地方，找身邊的大人，並尋求當地緊急協助（例如 110）；保護專線如 113。<span class="review">🔍 號碼、範圍與服務時間待團隊核對</span></p></div>
+  <div class="item"><b>👨‍👩‍👧 先找信任的大人</b><p>家長、導師、輔導老師都可以。告訴你信任的老師，學校就會啟動處理。可以這樣開口：「我想跟你說一件事，我需要幫忙。」</p></div>
+  <div class="item"><b>🏫 學校</b><p>導師、輔導室、學務處或教導處（上學日）。也可以用書面向學校申請調查。</p></div>
+  <div class="item"><b>📷 私密影像被要求或散布</b><p>衛福部性影像處理中心：熱線 02-6605-7373（每日 09:00–22:00）；線上申訴 24 小時，協助移除下架與保存證據。</p></div>
+  <div class="item"><b>📞 113 保護專線</b><p>24 小時、免付費。性騷擾、跟蹤騷擾、兒少保護等通報與社工諮詢。</p></div>
+  <div class="item"><b>💬 1925 安心專線</b><p>24 小時、免付費。想找人說說話、心情很低落時都可以打。</p></div>
+  <div class="item em"><b>🚨 有立即危險</b><p>先離開到有人、燈亮的地方，撥打 110。</p></div>
+  <div class="item"><b>🧑‍🏫 如果是老師或學校人員對你示好</b><p>老師或學校人員不應該和你發展感情關係。遇到時，你沒有做錯事，可以告訴其他信任的老師或家人，或向學校申請調查。</p></div>
   <p class="note">本工具不是即時支援或通報管道，不會收集你的經歷、姓名或學校。</p>
   <button class="btn pri wide" id="exitBtn">離開情境，回主選單</button>
 </aside>
@@ -471,6 +474,7 @@ body{letter-spacing:.02em}
 <script src="js/ui.js"></script>
 <script src="js/ai.js"></script>
 <script src="js/reminder.js"></script>
+<script src="js/story_core.js"></script>
 <script src="js/story.js"></script>
 <script>toMenu(); AI.checkHealth();
 document.querySelectorAll('.speed .btn').forEach(b => { b.classList.toggle('on', +b.dataset.sp === TEXT_SPEED); b.onclick = () => { TEXT_SPEED = +b.dataset.sp; localStorage.setItem('lm_speed', TEXT_SPEED); document.querySelectorAll('.speed .btn').forEach(x => x.classList.toggle('on', x === b)); }; });

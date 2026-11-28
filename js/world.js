@@ -633,6 +633,8 @@ const CAST = {
   guard: { name: '警衛伯伯', skin: '#d9a57d', hair: '#9a9a9a', hs: 'adultM', top: '#4a5f7a', bottom: '#2e3542', badge: '#e8c547', pbg: '#d7dde6' },
   auntie: { name: '福利社阿姨', skin: '#e8b994', hair: '#3a2a20', hs: 'bun', top: '#e07a5a', bottom: '#4a4a5a', pbg: '#f6d2c2' },
   stranger: { name: '陌生男子', skin: '#d2a07a', hair: '#1a1512', hs: 'adultM', top: '#3b3b3b', bottom: '#2a2a33', pbg: '#bbb' },
+  pei: { name: '珮珮', skin: '#f4cfb0', hair: '#3a281c', hs: 'long', top: U.shirt, bottom: U.skirt, skirt: 1, bag: '#c06bd1', tie: '#24345c', pbg: '#ecd3f5' },
+  kai: { name: '凱文', skin: '#e9bb98', hair: '#1d1613', hs: 'short', top: U.jacket, jacket: 1, bottom: U.navy, bag: '#3aa776', pbg: '#cdebd9' },
   mom: { name: '媽媽', skin: '#f0c6a2', hair: '#2b211b', hs: 'bun', top: '#9a6fb0', bottom: '#3e4452', pbg: '#ead9f2' },
   clerk: { name: '店員', skin: '#efc6a4', hair: '#2a1d16', hs: 'short', top: '#2e9a5f', bottom: '#2a2a33', pbg: '#cfead6' },
 };

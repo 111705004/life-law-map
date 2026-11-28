@@ -9,21 +9,34 @@
 const REMIND = {
   A: {
     focus: [
-      { id: 'A-f-stop', tags: ['stop', 'support', 'deflect', 'question', 'principle', 'empathy'], t: '群組裡有人被嘲笑時，可以先停止附和，再找安全的方式支持對方。' },
-      { id: 'A-f-impact', tags: ['mock', 'cheer', 'joke', 'minimize', 'attack'], t: '一句「好玩」、一張貼圖，都可能讓別人想退出整個群體。' },
+      { id: 'A-f-stop', tags: ['stop', 'support', 'deflect', 'question', 'principle', 'empathy'], t: '對方的私人對話，不是可以公開的東西。看到有人轉傳時，可以先停下來，不再傳出去。' },
+      { id: 'A-f-impact', tags: ['mock', 'cheer', 'joke', 'minimize', 'attack'], t: '多轉一次截圖，就多一群人看到；被轉傳的人，收也收不回來。' },
       { id: 'A-f-repair', tags: ['honest', 'apologize', 'apology', 'ally', 'invite'], t: '承認自己的部分、尊重對方需要的時間，是修復的開始。' },
-      { id: 'A-f-help', tags: ['accompany', 'family', 'offer_help', 'tell', 'window'], t: '求助不是告密，是讓傷害停下來的方法。' },
+      { id: 'A-f-help', tags: ['accompany', 'family', 'tell', 'record'], t: '告訴你信任的老師，學校就會啟動處理；求助不是告密。' },
     ],
     action: [
-      { id: 'A-a-nolike', tags: ['mock', 'cheer', 'silent', 'joke'], t: '下次群組起鬨時，先不按讚、不轉傳、不投票。' },
-      { id: 'A-a-dm', tags: ['support', 'comfort', 'apologize', 'empathy'], t: '私訊被針對的同學一句：「你還好嗎？」' },
-      { id: 'A-a-adult', tags: ['accompany', 'family', 'offer_help', 'secret', 'minimize'], t: '朋友說出低落的話時，不幫忙保密，陪他找信任的大人。' },
-      { id: 'A-a-say', tags: ['stop', 'deflect', 'principle', 'question', 'backdown'], t: '練習一句安全的停止：「好了啦，刪掉吧。」' },
+      { id: 'A-a-nolike', tags: ['mock', 'cheer', 'silent', 'joke'], t: '下次看到別人的私訊截圖：不轉傳、不按讚、把它刪掉。' },
+      { id: 'A-a-dm', tags: ['support', 'comfort', 'apologize', 'empathy'], t: '私訊被轉傳的同學一句：「錯的不是你。」' },
+      { id: 'A-a-adult', tags: ['accompany', 'family', 'secret', 'minimize', 'tell', 'record'], t: '朋友說出低落的話時，不幫忙保密，陪他找信任的大人。' },
+      { id: 'A-a-say', tags: ['stop', 'deflect', 'principle', 'question', 'backdown'], t: '練習一句安全的停止：「這是人家的私訊，刪掉吧。」' },
     ],
     motto: [
       { id: 'A-m-stop', tags: [], t: '先停、再想、找人幫。' },
       { id: 'A-m-repair', tags: ['honest', 'apologize', 'apology'], t: '說實話、不催促、慢慢修。' },
     ],
+  },
+  D: {
+    focus: [
+      { id: 'D-f-two', tags: ['chase', 'wait', 'locate'], t: '你覺得是深情，對方可能覺得是害怕。對方說「不要」之後，就停下來。' },
+      { id: 'D-f-respect', tags: ['respect'], t: '尊重「不要」，也照顧自己的難過；分手很痛，可以找人聊。' },
+      { id: 'D-f-safe', tags: ['refuse', 'tell', 'meet', 'silent'], t: '被反覆聯絡或守候時，說出不願意、保存紀錄、讓大人知道，你不用一個人面對。' },
+    ],
+    action: [
+      { id: 'D-a-record', tags: ['refuse', 'silent'], t: '把訊息和通話紀錄都截圖保存，關掉共享定位。' },
+      { id: 'D-a-company', tags: ['tell', 'meet'], t: '分手後不單獨赴約；上下學請朋友或家人陪。' },
+      { id: 'D-a-talk', tags: ['chase', 'wait', 'locate', 'respect'], t: '想挽回、很難過的時候，先找朋友或輔導老師聊聊，而不是一直聯絡對方。' },
+    ],
+    motto: [{ id: 'D-m-1', tags: [], t: '說不要、存紀錄、找人陪。' }],
   },
   B: {
     focus: [
@@ -52,7 +65,7 @@ const REMIND = {
     motto: [{ id: 'C-m-1', tags: [], t: '不單獨、不保密、不急著答應。' }],
   },
 };
-const HELP_LINE = '不必獨自解決：可找信任的大人、導師、輔導處或學校受理窗口。立即危險找身邊大人與當地緊急協助（如 110）；保護專線如 113（🔍 待核對）。';
+const HELP_LINE = '不必獨自解決：告訴你信任的老師，學校就會啟動處理。立即危險撥 110；113 保護專線、1925 安心專線 24 小時；性影像處理中心 02-6605-7373。';
 
 function reminderCodes() { return [...new Set((G.talkLog || []).map(x => x.intent))]; }
 function rulePick(list, codes) {
@@ -78,7 +91,7 @@ async function composeReminder(story) {
 }
 
 /* ---------- 在裝置端畫出像素風小卡（可下載 PNG，不上傳） ---------- */
-const CARD_COLORS = { A: ['#ffd166', '#ef476f', '#26547c'], B: ['#9bf6ff', '#7b2cbf', '#22223b'], C: ['#caffbf', '#f77f00', '#1d3557'] };
+const CARD_COLORS = { D: ['#ffc8dd', '#b5179e', '#2b2d42'], A: ['#ffd166', '#ef476f', '#26547c'], B: ['#9bf6ff', '#7b2cbf', '#22223b'], C: ['#caffbf', '#f77f00', '#1d3557'] };
 function wrapLines(g, text, maxW) { const out = []; let cur = ''; for (const ch of text) { if (g.measureText(cur + ch).width > maxW && cur) { out.push(cur); cur = ch; } else cur += ch; } if (cur) out.push(cur); return out; }
 function pxRect(g, x, y, w, h, fill, border = '#111', b = 6) { g.fillStyle = border; g.fillRect(x, y, w, h); g.fillStyle = fill; g.fillRect(x + b, y + b, w - b * 2, h - b * 2); }
 async function drawReminderCard(cv, story, rc) {
