@@ -363,6 +363,7 @@ async function travel(to, x, y, dir = 3) {
 
 /* ---------- main loop ---------- */
 function frame(now) {
+  if (typeof G === 'undefined' || typeof UI === 'undefined') { last = now; return requestAnimationFrame(frame); } // 等其他腳本載入完
   const dt = Math.min(window.DTCAP || .05, (now - last) / 1000); last = now;
   try { update(dt); render(); blit(); UI.tick(dt); } catch (e) { console.error(e); }
   requestAnimationFrame(frame);
