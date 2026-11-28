@@ -30,32 +30,34 @@ NextWave：AI 法創黑客松（2026）初賽原型。
 |---|---|
 | ✅ 已完成 | 三條情境線、預設選項與分支、多視角、審定回饋、章節法律筆記、前後測（只在本次遊玩中）、心情／壓力儀表、**個人提醒小卡**（裝置端產生、可下載 PNG）、求助入口 |
 | 🟨 模擬 | 教育者彙總分析頁：全部為團隊製作的模擬資料，示意未來功能 |
-| 🟦 規劃 | AI 封閉選材：AI 只從審定素材挑「代碼」組合小卡。**公開網頁版不連任何模型，一律用固定規則**；本機版可接 Claude（見下方） |
+| ✅ 已完成（需通行碼） | AI 封閉選材：AI 只從審定素材挑「代碼」組合小卡。網址帶展示通行碼（`?code=…`）時由 Claude 挑選；沒有通行碼一律用固定規則 |
 
 ## 安全與隱私
 
 - 不需要也不能輸入任何文字或個人資料；全部是預設選項（依企劃「初賽不設自由文字」）。
-- 這個網頁**不蒐集、不上傳任何資料**；結局紀錄與文字速度只存在你的瀏覽器（localStorage）。
+- 網站**不保存你的選擇**；結局紀錄與文字速度只存在你的瀏覽器（localStorage）。使用展示通行碼時，只有「選項代碼」會經由團隊的後端送到 Anthropic 組合小卡。
 - 小卡在你的裝置上產生；下載小卡與資料分析是兩件不同的事。
 - 不是人格測驗、診斷或風險分級；不貼標籤，沉默不算答錯。
 - 本工具不是即時支援或通報管道。
 
-## 本機 AI 後端（選用，不公開部署）
+## AI 後端（`backend/`）
 
-`backend/` 是一支只在本機執行的 Cloudflare Worker，替小卡呼叫 Claude 做「封閉選材」：
+一支 Cloudflare Worker，替小卡呼叫 Claude 做「封閉選材」：
 
-- 只接受 `localhost` 的請求與來源；就算被部署到網路上也會拒絕所有請求。
 - 輸入只有選項代碼；輸出被 JSON Schema 限制在審定素材代碼內，失敗就回退固定規則。
-- 金鑰存在 `backend/.dev.vars`（不進 git、不送到瀏覽器）。
+- 防盜刷：展示通行碼（`X-Access-Code`）、來源白名單、每 IP 每分鐘 10 次、每日總量上限（預設 300 次），再加上 Anthropic Console 的每月花費上限。
+- 金鑰與通行碼存成 Cloudflare 加密變數，不在程式碼裡，也不會送到瀏覽器。
+
+本機開發：
 
 ```bash
 cd backend
 npm install
-npm run key     # 貼上 Claude API 金鑰（輸入時不顯示）
-npm run dev     # 啟動在 127.0.0.1:8788
+npm run key     # 貼上 Claude API 金鑰（輸入時不顯示），存進 .dev.vars
+npm run dev     # 127.0.0.1:8788；本機不需要通行碼
 ```
 
-另開一個終端機，在專案根目錄啟動遊戲：`python3 -m http.server 8766 --bind 127.0.0.1`，再打開 http://localhost:8766。
+部署（團隊）：`npx wrangler secret put ANTHROPIC_API_KEY`、`npx wrangler secret put ACCESS_CODE`，再 `npm run deploy`。把 Worker 網址填進 `js/config.js` 的 `PUBLIC_AI_ENDPOINT`。
 
 ## 檔案
 

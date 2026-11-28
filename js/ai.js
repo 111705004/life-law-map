@@ -173,14 +173,14 @@ const AI = {
     this.status = { state: 'checking' }; renderAIPanel();
     try {
       const ctl = new AbortController(); setTimeout(() => ctl.abort(), 3000);
-      const r = await fetch(this.endpoint.replace(/\/(talk|pick|card)$/, '/health'), { signal: ctl.signal }); const j = await r.json();
-      this.status = { state: j.hasKey ? 'ready' : 'nokey', model: j.model };
+      const r = await fetch(this.endpoint.replace(/\/(talk|pick|card)$/, '/health'), { signal: ctl.signal, headers: { 'X-Access-Code': window.LM_AI_CODE || '' } }); const j = await r.json();
+      this.status = { state: !j.codeOk ? 'badcode' : j.hasKey ? 'ready' : 'nokey', model: j.model };
     } catch (e) { this.status = { state: 'down' }; }
     renderAIPanel();
   },
   modeLabel() {
     const s = this.status;
-    return { off: '固定規則模式（公開 demo 不連任何模型後端）', checking: '連線檢查中…', ready: `Claude 模式（${s.model || 'claude'}）・失敗自動回退固定規則`, nokey: '本機後端已啟動，但尚未設定 API 金鑰 → 固定規則', down: '未連上本機模型後端 → 固定規則（公開 demo 一律如此）' }[s.state];
+    return { off: '固定規則模式（沒有展示通行碼，或已用 ?ai=off 關閉）', checking: '連線檢查中…', ready: `Claude 模式（${s.model || 'claude'}）・失敗自動回退固定規則`, nokey: '後端已啟動，但尚未設定 API 金鑰 → 固定規則', badcode: '通行碼不正確 → 固定規則', down: '連不上模型後端 → 固定規則' }[s.state];
   },
   review(story) {
     const t = this.tagCount; const lines = REVIEW[story].filter(r => r.when(t)).map(r => r.text);

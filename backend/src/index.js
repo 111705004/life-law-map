@@ -1,18 +1,24 @@
 /* =========================================================
-   人生法律地圖・AI 陪練員後端（只在本機執行，不公開部署）
+   人生法律地圖・AI 陪練員後端（Cloudflare Worker + Claude）
 
-   POST /card  { story: "A"|"B"|"C", codes: ["stop", "honest", ...] }
+   POST /card  { story: "A"|"B"|"C", codes: ["stop", "honest", ...] }   header: X-Access-Code
             → { focus, action, motto, source: "claude", model }
-   GET  /health → { ok, model, hasKey }
+   GET  /health                                                           header: X-Access-Code
+            → { ok, model, hasKey, codeOk }
 
    依 Notion「AI × 法律如何整合・用途一」：學生完成虛構情境後，AI 依本次「預設選項」的代碼，
    從法律與教育成員審定的素材中，挑出最適合的「練習提醒、一項行動、一句口訣」組成個人小卡。
 
-   安全界線
-   - 只限本機：只接受 localhost 的請求與來源；就算被誤部署到網路上也一律拒絕。
-   - 輸入只有選項代碼（白名單驗證），沒有任何自由文字或個資。
+   公開部署的防護（防止被盜刷費用）
+   1. 展示通行碼：請求必須帶正確的 X-Access-Code（ACCESS_CODE，存成 Cloudflare 加密變數）
+   2. 來源白名單：只接受 ALLOWED_ORIGINS 裡的網頁（GitHub Pages、本機）
+   3. 每個 IP 每分鐘上限（Cloudflare Rate Limiting）＋每日總量上限（KV，DAILY_LIMIT）
+   4. 再加上 Anthropic Console 的每月花費上限（在 Console 設定）
+   任何一道沒通過，前端就改用固定規則組合小卡，遊戲照樣能玩。
+
+   資料界線
+   - 輸入只有選項代碼（白名單驗證），沒有任何自由文字或個資；不保存任何請求內容。
    - Claude 只能回傳素材代碼：JSON Schema 用 enum 限制在該情境的審定素材內；後端與前端各再驗證一次。
-   - 不保存任何請求；金鑰只在 .dev.vars，不會送到瀏覽器。
    ========================================================= */
 import Anthropic from '@anthropic-ai/sdk';
 import REMIND from './remind.json';
@@ -36,26 +42,52 @@ const SYSTEM = `你是教育遊戲「人生法律地圖・交友篇」的練習�
 
 const json = (body, status, cors) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...cors } });
 
+// constant-time string compare
+function safeEqual(a, b) {
+  const ea = new TextEncoder().encode(String(a || '')), eb = new TextEncoder().encode(String(b || ''));
+  let diff = ea.length ^ eb.length;
+  for (let i = 0; i < Math.max(ea.length, eb.length); i++) diff |= (ea[i] || 0) ^ (eb[i] || 0);
+  return diff === 0;
+}
+const today = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); // 台灣日期
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     const origin = req.headers.get('Origin') || '';
-    // 只在本機運作
-    if (!['localhost', '127.0.0.1'].includes(url.hostname)) return json({ error: 'local_only' }, 403, {});
-    if (origin && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return json({ error: 'origin_not_allowed' }, 403, {});
-    const cors = { 'Access-Control-Allow-Origin': origin || 'http://localhost:8766', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin' };
+    const allowed = (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
+    const okOrigin = allowed.includes(origin);
+    const cors = { 'Access-Control-Allow-Origin': okOrigin ? origin : (allowed[0] || ''), 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, X-Access-Code', 'Access-Control-Max-Age': '600', 'Vary': 'Origin' };
     const model = env.MODEL || DEFAULT_MODEL;
 
-    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (req.method === 'GET' && url.pathname === '/health') return json({ ok: true, model, hasKey: !!env.ANTHROPIC_API_KEY }, 200, cors);
+    if (req.method === 'OPTIONS') return new Response(null, { status: okOrigin ? 204 : 403, headers: cors });
+    if (!okOrigin) return json({ error: 'origin_not_allowed' }, 403, cors);
+
+    // per-IP rate limit (Cloudflare Rate Limiting binding; absent in some local setups)
+    if (env.RL) { const { success } = await env.RL.limit({ key: req.headers.get('CF-Connecting-IP') || 'local' }); if (!success) return json({ error: 'rate_limited' }, 429, cors); }
+
+    // access code: required whenever ACCESS_CODE is set; if it is not set, only localhost may use the backend
+    const isLocal = ['localhost', '127.0.0.1'].includes(url.hostname);
+    const codeOk = env.ACCESS_CODE ? safeEqual(req.headers.get('X-Access-Code'), env.ACCESS_CODE) : isLocal;
+
+    if (req.method === 'GET' && url.pathname === '/health') return json({ ok: true, model, hasKey: !!env.ANTHROPIC_API_KEY, codeOk }, 200, cors);
     if (req.method !== 'POST' || url.pathname !== '/card') return json({ error: 'not_found' }, 404, cors);
+    if (!codeOk) return json({ error: 'bad_access_code' }, 401, cors);
+    if (!env.ANTHROPIC_API_KEY) return json({ error: 'no_api_key' }, 503, cors);
 
     let body;
     try { const raw = await req.text(); if (raw.length > 2000) throw 0; body = JSON.parse(raw); } catch { return json({ error: 'bad_request' }, 400, cors); }
     const R = REMIND[body.story];
     if (!R) return json({ error: 'bad_story' }, 400, cors);
     const codes = Array.isArray(body.codes) ? [...new Set(body.codes)].filter(c => typeof c === 'string' && ALL_TAGS.has(c)).slice(0, 20) : [];
-    if (!env.ANTHROPIC_API_KEY) return json({ error: 'no_api_key' }, 503, cors);
+
+    // daily total cap (KV; approximate counter — the Console spend limit is the hard stop)
+    const cap = Number(env.DAILY_LIMIT || 300);
+    if (env.LIMITS) {
+      const k = 'count:' + today(); const n = Number(await env.LIMITS.get(k) || 0);
+      if (n >= cap) return json({ error: 'daily_limit' }, 429, cors);
+      await env.LIMITS.put(k, String(n + 1), { expirationTtl: 3 * 86400 });
+    }
 
     const ids = k => R[k].map(x => x.id);
     const payload = {

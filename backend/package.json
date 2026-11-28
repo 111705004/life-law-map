@@ -6,7 +6,8 @@
   "scripts": {
     "cards": "node scripts/export-cards.mjs",
     "dev": "npm run cards && wrangler dev --ip 127.0.0.1 --port 8788",
-    "key": "sh scripts/set-key.sh"
+    "key": "sh scripts/set-key.sh",
+    "deploy": "npm run cards && wrangler deploy"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0"

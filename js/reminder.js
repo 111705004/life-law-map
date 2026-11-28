@@ -64,11 +64,11 @@ async function composeReminder(story) {
   if (AI.endpoint && AI.status.state === 'ready') {
     try {
       const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 8000);
-      const r = await fetch(AI.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ story, codes }), signal: ctl.signal });
+      const r = await fetch(AI.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Access-Code': window.LM_AI_CODE || '' }, body: JSON.stringify({ story, codes }), signal: ctl.signal });
       clearTimeout(to); const j = await r.json().catch(() => ({}));
       const ok = k => R[k].some(x => x.id === j[k]);
       if (r.ok && ok('focus') && ok('action') && ok('motto')) { pick = { focus: j.focus, action: j.action, motto: j.motto }; source = 'claude'; note = `Claude 從審定素材中選出代碼（${j.model || ''}），已通過白名單驗證`; }
-      else note = '模型輸出不合格或後端錯誤，已回退固定規則';
+      else note = ({ daily_limit: '今日 AI 用量已達上限', rate_limited: '請求太頻繁', bad_access_code: '通行碼不正確', no_api_key: '後端尚未設定 API 金鑰' }[j.error] || '模型輸出不合格或後端錯誤') + '，已回退固定規則';
     } catch (e) { note = '模型連線失敗或逾時，已回退固定規則'; }
   }
   const get = (k) => R[k].find(x => x.id === pick[k]);

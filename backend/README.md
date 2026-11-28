@@ -19,13 +19,16 @@ cd lifemap/backend && npm run dev
 
 3. 另開遊戲（http://localhost:8766），右上角 🤖 AI 面板會顯示「Claude 模式」。
 
-## 不公開部署（資安設計）
+## 部署與防盜刷
 
-這個後端**只在你自己的電腦上執行**，不放到網路上：
-- 只聽本機（127.0.0.1），同一個網路的其他電腦也連不到。
-- 只接受 localhost 的請求與來源；就算有人誤部署到 Cloudflare，它也會拒絕所有請求。
-- 沒有部署指令；遊戲前端也只會連本機後端，網址參數不能把玩家的字導向別的伺服器。
-- 金鑰用 `npm run key` 設定：輸入時不顯示、存成只有自己可讀的 `.dev.vars`，不進 git、不送到瀏覽器。
+已部署在 `https://lifemap-ai.traceback-nextwave.workers.dev`（前端設定在 `js/config.js`）。
+
+- **展示通行碼**：請求要帶正確的 `X-Access-Code`；玩家在網址加 `?code=通行碼` 才會啟用 AI，否則用固定規則。換通行碼：`npx wrangler secret put ACCESS_CODE`。
+- **來源白名單**：只接受 `wrangler.toml` 的 `ALLOWED_ORIGINS`；沒有 Origin 的直接呼叫（爬蟲、curl）一律拒絕。
+- **頻率與總量**：每 IP 每分鐘 10 次（Rate Limiting），每天總共 `DAILY_LIMIT` 次（KV 計數，台灣時間每日歸零）。
+- **花費上限**：請在 Anthropic Console 為這把金鑰的工作區設每月上限，這是最後一道硬性防線。
+- **金鑰**：`npx wrangler secret put ANTHROPIC_API_KEY`（加密變數，不在程式碼裡、不會送到瀏覽器）。本機開發用 `npm run key` 存進 `.dev.vars`。
+- 改完程式後重新部署：`npm run deploy`。
 
 ## 改了卡庫之後
 

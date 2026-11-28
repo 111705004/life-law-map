@@ -4,7 +4,23 @@ compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
 
 [vars]
-# 只在本機使用，不公開部署。只允許本機的遊戲頁面呼叫
-ALLOWED_ORIGINS = "http://localhost:8766,http://127.0.0.1:8766"
+# 允許呼叫的網頁（逗號分隔）
+ALLOWED_ORIGINS = "https://111705004.github.io,http://localhost:8766,http://127.0.0.1:8766"
 MODEL = "claude-opus-5-5"
-# ANTHROPIC_API_KEY 不要寫在這裡：執行 npm run key，金鑰會存進 .dev.vars（不進 git、權限只有自己可讀）
+# 每天最多呼叫 Claude 幾次（超過就改用固定規則）
+DAILY_LIMIT = "300"
+# 加密變數（不要寫在這裡）：
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put ACCESS_CODE
+# 本機開發則放在 .dev.vars（npm run key）
+
+# 每個 IP 每分鐘最多 10 次
+[[ratelimits]]
+name = "RL"
+namespace_id = "2611"
+simple = { limit = 10, period = 60 }
+
+# 每日總量計數
+[[kv_namespaces]]
+binding = "LIMITS"
+id = "e3ddf746c80b45a791fbec6a8e800811"
