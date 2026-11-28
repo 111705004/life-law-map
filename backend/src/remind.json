@@ -1,0 +1,247 @@
+{
+ "A": {
+  "focus": [
+   {
+    "id": "A-f-stop",
+    "tags": [
+     "stop",
+     "support",
+     "deflect",
+     "question",
+     "principle",
+     "empathy"
+    ],
+    "t": "群組裡有人被嘲笑時，可以先停止附和，再找安全的方式支持對方。"
+   },
+   {
+    "id": "A-f-impact",
+    "tags": [
+     "mock",
+     "cheer",
+     "joke",
+     "minimize",
+     "attack"
+    ],
+    "t": "一句「好玩」、一張貼圖，都可能讓別人想退出整個群體。"
+   },
+   {
+    "id": "A-f-repair",
+    "tags": [
+     "honest",
+     "apologize",
+     "apology",
+     "ally",
+     "invite"
+    ],
+    "t": "承認自己的部分、尊重對方需要的時間，是修復的開始。"
+   },
+   {
+    "id": "A-f-help",
+    "tags": [
+     "accompany",
+     "family",
+     "offer_help",
+     "tell",
+     "window"
+    ],
+    "t": "求助不是告密，是讓傷害停下來的方法。"
+   }
+  ],
+  "action": [
+   {
+    "id": "A-a-nolike",
+    "tags": [
+     "mock",
+     "cheer",
+     "silent",
+     "joke"
+    ],
+    "t": "下次群組起鬨時，先不按讚、不轉傳、不投票。"
+   },
+   {
+    "id": "A-a-dm",
+    "tags": [
+     "support",
+     "comfort",
+     "apologize",
+     "empathy"
+    ],
+    "t": "私訊被針對的同學一句：「你還好嗎？」"
+   },
+   {
+    "id": "A-a-adult",
+    "tags": [
+     "accompany",
+     "family",
+     "offer_help",
+     "secret",
+     "minimize"
+    ],
+    "t": "朋友說出低落的話時，不幫忙保密，陪他找信任的大人。"
+   },
+   {
+    "id": "A-a-say",
+    "tags": [
+     "stop",
+     "deflect",
+     "principle",
+     "question",
+     "backdown"
+    ],
+    "t": "練習一句安全的停止：「好了啦，刪掉吧。」"
+   }
+  ],
+  "motto": [
+   {
+    "id": "A-m-stop",
+    "tags": [],
+    "t": "先停、再想、找人幫。"
+   },
+   {
+    "id": "A-m-repair",
+    "tags": [
+     "honest",
+     "apologize",
+     "apology"
+    ],
+    "t": "說實話、不催促、慢慢修。"
+   }
+  ]
+ },
+ "B": {
+  "focus": [
+   {
+    "id": "B-f-boundary",
+    "tags": [
+     "refuse",
+     "refuse_clear",
+     "decline",
+     "question",
+     "block"
+    ],
+    "t": "「不要」不需要理由；越是被催促，越要停下來。"
+   },
+   {
+    "id": "B-f-notfault",
+    "tags": [
+     "comply",
+     "delay",
+     "ignore",
+     "share"
+    ],
+    "t": "就算已經傳過，被威脅也不是你的錯；任何時候求助都不晚。"
+   },
+   {
+    "id": "B-f-tell",
+    "tags": [
+     "tell",
+     "partial",
+     "hint",
+     "seek_help"
+    ],
+    "t": "讓信任的人知道，旁觀者常常看得更清楚。"
+   }
+  ],
+  "action": [
+   {
+    "id": "B-a-save",
+    "tags": [
+     "block",
+     "comply",
+     "seek_help"
+    ],
+    "t": "被威脅時：不回應、不再傳、截圖保存，找大人和平台檢舉。"
+   },
+   {
+    "id": "B-a-info",
+    "tags": [
+     "share",
+     "deflect"
+    ],
+    "t": "還不確定對方是誰時，先不給學校、班級和制服照。"
+   },
+   {
+    "id": "B-a-tell",
+    "tags": [
+     "hide",
+     "tell",
+     "partial"
+    ],
+    "t": "把讓你不舒服的對話，拿給一位信任的人看。"
+   }
+  ],
+  "motto": [
+   {
+    "id": "B-m-1",
+    "tags": [],
+    "t": "不要、不傳、找人說。"
+   }
+  ]
+ },
+ "C": {
+  "focus": [
+   {
+    "id": "C-f-signals",
+    "tags": [
+     "agree",
+     "share",
+     "partial"
+    ],
+    "t": "單獨、保密、催促同時出現，就是該停下來的警訊。"
+   },
+   {
+    "id": "C-f-change",
+    "tags": [
+     "accept"
+    ],
+    "t": "就算答應了、到現場了，你永遠可以改變心意離開。"
+   },
+   {
+    "id": "C-f-friend",
+    "tags": [
+     "ask_parent",
+     "bring_friend",
+     "tell",
+     "question",
+     "refuse",
+     "decline"
+    ],
+    "t": "讓朋友或大人知道，警訊就更容易被看見。"
+   }
+  ],
+  "action": [
+   {
+    "id": "C-a-rule",
+    "tags": [
+     "ask_parent",
+     "refuse",
+     "bring_friend"
+    ],
+    "t": "跟家人約好：網友邀約一定先說；見面選白天、人多、帶朋友。"
+   },
+   {
+    "id": "C-a-info",
+    "tags": [
+     "share",
+     "partial"
+    ],
+    "t": "先不告訴網友學校和班級。"
+   },
+   {
+    "id": "C-a-leave",
+    "tags": [
+     "accept",
+     "agree"
+    ],
+    "t": "現場覺得不對勁：走到人多、燈亮的地方，打給家人。"
+   }
+  ],
+  "motto": [
+   {
+    "id": "C-m-1",
+    "tags": [],
+    "t": "不單獨、不保密、不急著答應。"
+   }
+  ]
+ }
+}

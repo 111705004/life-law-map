@@ -1,0 +1,10 @@
+name = "lifemap-ai"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# 只在本機使用，不公開部署。只允許本機的遊戲頁面呼叫
+ALLOWED_ORIGINS = "http://localhost:8766,http://127.0.0.1:8766"
+MODEL = "claude-opus-5-5"
+# ANTHROPIC_API_KEY 不要寫在這裡：執行 npm run key，金鑰會存進 .dev.vars（不進 git、權限只有自己可讀）

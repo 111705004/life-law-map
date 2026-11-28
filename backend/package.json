@@ -1,0 +1,21 @@
+{
+  "name": "lifemap-ai",
+  "private": true,
+  "description": "人生法律地圖・AI 陪練員選卡後端（Claude）",
+  "type": "module",
+  "scripts": {
+    "cards": "node scripts/export-cards.mjs",
+    "dev": "npm run cards && wrangler dev --ip 127.0.0.1 --port 8788",
+    "key": "sh scripts/set-key.sh"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.168.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261123.1": true
+  }
+}
