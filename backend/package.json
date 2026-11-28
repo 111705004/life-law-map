@@ -1,7 +1,7 @@
 {
   "name": "lifemap-ai",
   "private": true,
-  "description": "人生法律地圖・AI 陪練員選卡後端（Claude）",
+  "description": "LawMap 人生法律地圖・AI 選材後端（Claude）",
   "type": "module",
   "scripts": {
     "cards": "node scripts/export-cards.mjs",

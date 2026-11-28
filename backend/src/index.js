@@ -1,5 +1,5 @@
 /* =========================================================
-   人生法律地圖・AI 陪練員後端（Cloudflare Worker + Claude）
+   LawMap 人生法律地圖・AI 選材後端（Cloudflare Worker + Claude）
 
    POST /card  { story: "A"|"B"|"C", codes: ["stop", "honest", ...] }   header: X-Access-Code
             → { focus, action, motto, source: "claude", model }
@@ -26,7 +26,7 @@ import REMIND from './remind.json';
 const DEFAULT_MODEL = 'claude-opus-5-5';
 const ALL_TAGS = new Set(Object.values(REMIND).flatMap(R => ['focus', 'action', 'motto'].flatMap(k => R[k].flatMap(x => x.tags))));
 
-const SYSTEM = `你是教育遊戲「人生法律地圖・交友篇」的練習小卡選材器。國高中生在虛構的校園交友情境中做了選擇，遊戲要給他一張「本次練習提醒小卡」。
+const SYSTEM = `你是教育遊戲「LawMap｜人生法律地圖・交友篇」的練習小卡選材器。國高中生在虛構的校園交友情境中做了選擇，遊戲要給他一張「本次練習提醒小卡」。
 
 你會收到：這條情境線、玩家這次選擇的代碼（代表他在各關鍵時刻選了哪一類回應），以及三組經法律與教育成員審定的候選素材。
 請各挑一個代碼：

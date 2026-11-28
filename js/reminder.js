@@ -109,7 +109,7 @@ function paintCard(g, W, H, story, rc, measure) {
   const F = s => `${s}px "Cubic 11", ${FONT}`;
   g.textBaseline = 'top';
   pxRect(g, 28, 28, W - 56, 100, accent);
-  g.fillStyle = '#fff'; g.font = F(22); g.fillText('人生法律地圖・交友篇', 50, 44);
+  g.fillStyle = '#fff'; g.font = F(22); g.fillText('LawMap｜人生法律地圖', 50, 44);
   g.font = F(34); g.fillText(`練習小卡｜${STORIES[story].title}`, 50, 78);
   const pc = mk(40, 40); drawPortrait(pc, CAST[STORIES[story].hero]);
   pxRect(g, W - 168, 148, 130, 130, '#fff'); g.drawImage(pc, W - 162, 154, 118, 118);
