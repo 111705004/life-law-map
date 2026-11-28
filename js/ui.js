@@ -226,16 +226,20 @@ G.aiCard = G.note; // backward compatible name
 /* ---------- 關鍵時刻：預設選項 → 角色依選擇回應 → 審定回饋（初賽不設自由文字） ---------- */
 G.talk = id => waitFor(async res => {
   const S = TALK[id], phoneCh = S.channel === 'phone'; G.lock(true);
-  let intent = S.def, lastText = '', rounds = 0;
+  let intent = S.def, lastText = '', rounds = 0, lastWho = S.speakers[0];
+  const used = new Set();
   for (let round = 1; round <= S.maxRounds; round++) {
+    let h = [...id].reduce((n, c) => n + c.charCodeAt(0), round); const order = S.suggest.map((_, i) => i).filter(i => !used.has(i));
+    if (round > 1 && order.length < 2) break; // 沒有新的選項可回，就不再追問
     rounds = round;
-    let h = [...id].reduce((n, c) => n + c.charCodeAt(0), round); const order = S.suggest.map((_, i) => i);
     for (let i = order.length - 1; i > 0; i--) { h = (h * 9301 + 49297) % 233280; const j = h % (i + 1); [order[i], order[j]] = [order[j], order[i]]; }
-    const k = await G.choose(round === 1 ? S.ask : '對方回你了，你要怎麼回？', order.map(i => ({ t: S.suggest[i].t })), { log: false, who: round === 1 ? '換你回應' : '再回一次' });
+    const nm = pinfo(lastWho).n;
+    const k = await G.choose(round === 1 ? S.ask : `${nm}還在等你回應。這次你要怎麼說？`, order.map(i => ({ t: S.suggest[i].t })), { log: false, who: round === 1 ? '換你回應' : '接著回應' });
+    used.add(order[k]);
     const pick = S.suggest[order[k]]; lastText = pick.t; intent = pick.i;
     if (phoneCh) addMsg({ me: pick.t }); else await G.say(G.me, pick.t, { auto: 700 });
     const reps = (S.fallback[intent] || S.fallback[S.def]).map(([who, t]) => ({ who, t }));
-    for (const rp of reps) { if (phoneCh) await G.msgs([{ f: rp.who, t: rp.t }], { fast: true }); else await G.say(rp.who, rp.t); }
+    for (const rp of reps) { if (!['narr', 'think', G.me].includes(rp.who)) lastWho = rp.who; if (phoneCh) await G.msgs([{ f: rp.who, t: rp.t }], { fast: true }); else await G.say(rp.who, rp.t); }
     if (!S.final || S.final.includes(intent)) break;
   }
   const good = S.good.includes(intent), [cg, ct] = S.coach[intent] || S.coach[S.def];

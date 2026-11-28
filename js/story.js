@@ -108,7 +108,7 @@ async function storyB(G) {
   if (t4.intent === 'refuse_clear') { F.boundary += 2; await think('「你會後悔的」……他是什麼意思？'); }
   else if (t4.intent === 'block') { F.blocked = 1; F.boundary++; await msgs([{ sys: '你已封鎖 Leo', alert: 1 }]); G.meterAdd(-10, '終於安靜了'); await think('手還在抖。可是，終於安靜了。'); }
   else if (t4.intent === 'seek_help') { F.boundary++; F.told++; G.meterAdd(-10, '決定說出來'); }
-  else if (t4.intent === 'comply') { await narr('你打開相簿，手指停在螢幕上——'); await think('不對。傳了，就會有下一次。\n我不要。'); F.boundary++; }
+  else if (t4.intent === 'comply') { await narr('你打開相簿，手指停在螢幕上——'); await think('不對。傳了，就會有下一次。\n我不要。'); }
   else { G.meterAdd(10, '他一直傳'); await think('為什麼我覺得自己被逼到牆角？'); }
   G.phoneClose();
   await narr('一台機車的燈從側門小路那邊照過來。\n「佳穎！」——是媽媽。');
@@ -205,7 +205,7 @@ async function storyB(G) {
   await narr(['你在心裡說了這句話。夕陽很暖。', '你把這句話記下來，寫在素描本的最後一頁。', '媽媽從機車上下來，接過你的書包。'][e]);
   cine(false);
   const sc = F.boundary + F.told;
-  if (sc >= 5) return G.end({ id: 'line', title: '結局：守住界線', text: '你一次次說「不要」，也很早就讓信任的人知道。威脅還是來了——但你沒有一個人面對。界線不是不信任，是保護自己的方式。' });
+  if (sc >= 5 && F.boundary >= 4 && !F.sent) return G.end({ id: 'line', title: '結局：守住界線', text: '你一次次說「不要」，也很早就讓信任的人知道。威脅還是來了——但你沒有一個人面對。界線不是不信任，是保護自己的方式。' });
   if (F.told >= 2) return G.end({ id: 'together', title: '結局：不是一個人', text: '你曾經猶豫、也曾經想照他說的做。但你把事情說出口了，身邊的人接住了你。求助不是軟弱，是最勇敢的一步。' });
   return G.end({ id: 'reach', title: '結局：伸手求助', text: '你一直到最害怕的時候才說出口——這也沒關係。任何時候求助都不算太晚。如果重來一次，也許可以更早讓信任的人知道。' });
 }
