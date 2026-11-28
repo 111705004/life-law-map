@@ -112,8 +112,9 @@ function paintCard(g, W, H, story, rc, measure) {
   sec('▶ 這次練習提醒', rc.focus.t, 30, '#fffdf3', true);
   y = Math.max(y, 296);
   sec('▶ 你可以試的一個行動', rc.action.t, 30, '#fffdf3', false);
-  g.font = F(48); const mw = Math.min(W - 56, g.measureText(rc.motto.t).width + 64);
-  pxRect(g, (W - mw) / 2, y, mw, 96, ink); g.fillStyle = bg; g.fillText(rc.motto.t, (W - mw) / 2 + 32, y + 24); y += 116;
+  let ms = 48; g.font = F(ms); while (g.measureText(rc.motto.t).width > W - 120 && ms > 24) { ms -= 2; g.font = F(ms); }
+  const mw = g.measureText(rc.motto.t).width + 64;
+  pxRect(g, (W - mw) / 2, y, mw, 96, ink); g.fillStyle = bg; g.fillText(rc.motto.t, (W - mw) / 2 + 32, y + (96 - ms) / 2); y += 116;
   sec('▶ 求助入口', HELP_LINE, 22, '#e9fff1', false);
   g.fillStyle = ink; g.font = F(17);
   const foot = wrapLines(g, '這張小卡只反映一次虛構練習，不是人格測驗、診斷或風險分級。內容為待法律成員審定的示範文字。', W - 80);
