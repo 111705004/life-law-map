@@ -4,6 +4,7 @@
 NextWave：AI 法創黑客松（2026）初賽原型。
 
 **▶ 線上試玩：https://111705004.github.io/life-law-map/**
+
 **📊 教育者分析頁（模擬資料）：https://111705004.github.io/life-law-map/analysis.html**
 
 > 校園、校名、人物與事件皆為虛構；情節結果是可能性，不是對真實個案的預言。
