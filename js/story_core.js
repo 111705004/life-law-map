@@ -248,34 +248,17 @@ async function storyD(G) {
     if (c2 === 0) { F.locate = 1; G.meterAdd(15, '被掌握行蹤'); await think('她在校門口的飲料店……我現在過去，應該還來得及。'); }
     else await think('……算了。');
     await G.note({ story: 'D', scene: 'chase', tags: [F.chase && 'chase', F.wait && 'wait', F.locate && 'locate'] });
-  } else {
-    await say('azhe', '欸，怎麼了？臉很臭。');
-    await say('kai', '……被分手了。我想說一直傳訊息她會不會心軟，可是好像只會讓她更煩。');
-    await say('azhe', '那就先不要傳了。走，去吃雞排，我聽你說。');
-    await G.note({ story: 'D', scene: 'chase', tags: ['respect'] });
-  }
-  await banner('第一章 完成', F.respect ? '我只是想挽回' : '我只是想挽回……嗎？');
+  } else return storyDRespect(G, F);
+  await banner('第一章 完成', '我只是想挽回……嗎？');
 
   /* ---------- 第二章：同一件事，兩種感受 ---------- */
   await chapterStart(() => {
     G.setTime('sunset', '17:05', '週四'); G.setPlayer('yating', 'campus', 1300, 1700, 0);
-    if (!F.respect) place('kai', 'campus', 1445, 1950, 1, { tag: true });
+    place('kai', 'campus', 1445, 1950, 1, { tag: true });
     place('xinyu', 'campus', 1250, 1720, 2, { quest: 1 });
   });
   await G.title('第二章', '同一件事，兩種感受', '週四 17:05｜放學・校門口　（你是雅婷）');
   await narr('（現在，你是雅婷。）\n昨天晚上，手機一直震。今天上課，你一直在想要怎麼回家。');
-  if (F.respect) {
-    G.phone('凱文', '');
-    await msgs([{ f: 'kai', t: '好，我尊重你。' }, { f: 'kai', t: '這段時間謝謝你。' }]);
-    await think('……謝謝你。\n有點難過，但我鬆了一口氣。');
-    G.phoneClose();
-    G.meterAdd(-10);
-    await say('xinyu', '要不要一起去吃東西？');
-    await narr('你們一起走出校門。這一次，回家的路很平常。');
-    await G.note({ story: 'D', scene: 'help', tags: ['tell'] });
-    await banner('第二章 完成', '同一件事，兩種感受');
-    return G.end({ id: 'respect', title: '結局：尊重與放下', text: '凱文在雅婷說不要之後停了下來，也找朋友照顧自己的難過。分手很痛，但尊重「不要」，讓兩個人都能好好往前走。想看看如果凱文沒有停下來會怎樣？重玩一次，選別的路。' });
-  }
   G.phone('凱文', '12 則未讀');
   await msgs([{ f: 'kai', t: '你為什麼不回' }, { f: 'kai', t: '我只是想跟你談' }, { f: 'kai', t: '我看到你在飲料店' }, { f: 'kai', t: '我在校門口等你' }]);
   G.heartbeat(true);
@@ -320,4 +303,116 @@ async function storyD(G) {
 
   if (F.meet) return G.end({ id: 'risk', title: '結局：差一點的危險', text: '雅婷曾想答應「最後一次見面談清楚」。分手是風險升高的時刻：不單獨赴約、上下學有人陪、讓學校和家人知道。重玩一次，試試保存紀錄並告訴大人。' });
   return G.end({ id: 'safe', title: '結局：安全的距離', text: '你在不同的位置都看見了：凱文覺得是深情，雅婷感到的是害怕。說出不願意、保存紀錄、讓大人知道，是保護自己的方式；你不用一個人面對。' });
+}
+
+/* ---------- 「尊重與放下」路線：凱文停下來之後，四個人的這一週 ---------- */
+async function storyDRespect(G, F) {
+  const { say, narr, think, choose, goto, place, walk, cine, msgs, banner } = G;
+  F.proxy = 0; F.soft = 0; F.gossip = 0;
+
+  /* 第一章（續）：放下比想像中難 */
+  G.phoneClose();
+  await say('azhe', '欸，怎麼了？臉很臭。');
+  await say('kai', '……被分手了。我想說一直傳訊息她會不會心軟，可是好像只會讓她更煩。');
+  await say('azhe', '那就先不要傳了。走，去福利社吃雞排，我聽你說。');
+  walk('azhe', SP.shop[0] + 50, SP.shop[1], { nowait: true, speed: 110 });
+  await goto('campus', ...SP.shop, '跟阿哲去福利社');
+  cine(true, 'azhe');
+  await say('azhe', '所以你打算怎樣？');
+  await say('kai', '……我也不知道。我就是想知道，還有沒有機會。');
+  await say('azhe', '還是我幫你問？我跟她們班的人很熟，請人幫你探一下口風。');
+  const c1 = await choose('阿哲說要幫你傳話。', [{ t: '好啊，幫我問問她還有沒有機會' }, { t: '不用了，她已經說得很清楚了' }], { logQ: '朋友說要幫你傳話' });
+  if (c1 === 0) { F.proxy = 1; G.meterAdd(10, '換人傳話'); await say('azhe', '包在我身上。'); await think('……這樣，算不算是我還在聯絡她？'); }
+  else { G.meterAdd(-5); await say('azhe', '也是。那你今天就專心吃雞排，我請。'); }
+  cine(false);
+  G.setTime('night', '23:10', '週三');
+  await narr('晚上十一點。你躺在床上，滑著手機，停在地圖 App。\n雅婷的共享定位，還亮著。');
+  const c2 = await choose('你看著那個小點。', [{ t: '點進去，看她現在在哪' }, { t: '關掉地圖，把共享定位刪掉' }], { logQ: '看到前任的共享定位還開著' });
+  if (c2 === 0) { F.locate = 1; G.meterAdd(10, '被掌握行蹤'); await think('她在家。……我到底在幹嘛。'); await narr('你盯著那個小點看了很久，最後還是把它刪掉了。'); }
+  else await think('……刪掉了。有點痛，但這樣比較好。');
+  await G.note({ story: 'D', scene: 'chase', tags: ['respect'] });
+  await banner('第一章 完成', '我只是想挽回');
+
+  /* 第二章：雅婷的這一週 */
+  await chapterStart(() => { G.setTime('sunset', '17:05', '週四'); G.setPlayer('yating', 'campus', 1300, 1700, 0); place('xinyu', 'campus', 1250, 1720, 2, { quest: 1 }); });
+  await G.title('第二章', '同一件事，兩種感受', '週四 17:05｜放學・校門口　（你是雅婷）');
+  await narr('（現在，你是雅婷。）\n昨天傍晚，凱文傳來最後兩則訊息。');
+  G.phone('凱文', '');
+  await msgs([{ f: 'kai', t: '好，我尊重你。' }, { f: 'kai', t: '這段時間謝謝你。' }]);
+  await think('……謝謝你。\n有點難過，但我鬆了一口氣。');
+  if (F.proxy) {
+    G.phone('阿哲', '');
+    await msgs([{ f: 'azhe', t: '雅婷，凱文真的很難過' }, { f: 'azhe', t: '你可以再給他一次機會嗎' }, { f: 'azhe', t: '回他一下就好啦' }]);
+    G.meterAdd(10, '被施壓');
+    await think('……我已經說得很清楚了。為什麼還要我來安撫他？');
+    const c3 = await choose('凱文的朋友傳訊息來。', [{ t: '回：「我已經跟他說清楚了，請不要再幫他傳話。」' }, { t: '心軟，回凱文：「你還好嗎？」' }, { t: '先不回，等一下跟欣妤說' }], { logQ: '前任的朋友來幫忙傳話' });
+    if (c3 === 0) { addMsg({ me: '我已經跟他說清楚了，請不要再幫他傳話。' }); await G.wait(600); await msgs([{ f: 'azhe', t: '……好啦 抱歉' }]); G.meterAdd(-10, '說清楚了'); }
+    else if (c3 === 1) {
+      F.soft = 1; G.phone('凱文', '');
+      await msgs([{ me: '你還好嗎？' }, { f: 'kai', t: '所以我們還有機會嗎？' }]);
+      await think('……我不是那個意思。');
+      await msgs([{ me: '我只是關心你，但我們不會復合。' }]);
+      G.meterAdd(5);
+    } else F.told++;
+  } else {
+    const c3 = await choose('分手之後，你想先整理什麼？', [{ t: '關掉共享定位，換一個新密碼' }, { t: '回他：「也謝謝你，祝你好。」' }, { t: '什麼都先不做，讓自己休息一下' }], { logQ: '分手後先整理什麼' });
+    if (c3 === 0) { G.meterAdd(-10, '界線清楚'); await think('共享定位、IG 密碼……以前什麼都一起用。現在，該分開了。'); }
+    else if (c3 === 1) { addMsg({ me: '也謝謝你，祝你好。' }); await think('好好結束，也是一種尊重。'); }
+    else await think('今天先不想了。');
+  }
+  G.phoneClose();
+  cine(true, 'xinyu');
+  await say('xinyu', '要不要一起去吃東西？你今天一整天都在發呆。');
+  if (F.told) await say('xinyu', '他朋友一直幫他傳話喔？你可以直接說不要；如果一直來，也可以跟老師說。');
+  else if (F.soft) await say('xinyu', '你會心軟很正常啊。不過你可以關心他，也可以同時說清楚「不會復合」——兩件事不衝突。');
+  else await say('xinyu', '分開本來就會累。今天我請你吃鬆餅。');
+  cine(false);
+  await narr('你們一起走出校門。這一次，回家的路很平常。');
+  await G.card({ icon: '🔐', kind: '觀察卡', title: '分手後的數位界線', sub: '關於：分手之後', why: '你是剛分手的雅婷。', secs: [
+    { h: '整理共享的東西', p: '共享定位、帳號密碼、雲端相簿，分手後都可以關掉或換掉。這不是絕情，是讓彼此有新的開始。', help: 1 },
+    { h: '託人傳話也是聯絡', p: '對方說了「不要」之後，請朋友一直幫忙傳話、施壓，對被聯絡的人來說，壓力是一樣的。' },
+    { h: '關心和復合是兩件事', p: '你可以關心對方，也可以同時說清楚「我們不會復合」。不需要用回應來證明自己不冷血。' }] });
+  await banner('第二章 完成', '同一件事，兩種感受');
+
+  /* 第三章：群組裡的八卦 */
+  await chapterStart(() => { G.setTime('noon', '12:30', '週五'); G.setPlayer('xinyu', 'campus', ...SP.bench, 3); });
+  await G.title('第三章', '朋友', '週五 12:30｜中庭　（你是欣妤）');
+  await narr('（現在，你是雅婷的朋友欣妤。）\n午休，你坐在中庭的長椅上。班群突然熱鬧起來。');
+  G.phone('二年三班', '38 位成員');
+  await msgs([{ f: '阿宏', t: '欸 凱文跟雅婷分了' }, { f: '小美', t: '真的假的 誰甩誰' }, { f: '阿宏', t: '聽說凱文每天在籃球場 emo 笑死' }, { f: '阿宏', img: '📸 偷拍：凱文一個人坐在籃球場' }, { f: '小美', t: '好可憐喔哈哈' }]);
+  await think('……他們在拍凱文。下一個，會不會就是雅婷？');
+  const c4 = await choose('群組裡大家在等誰接話。', [{ t: '回：「這是人家的事，別拍了也別傳，刪掉吧。」' }, { t: '私訊阿哲：「凱文還好嗎？」' }, { t: '跟著回「哈哈」' }], { logQ: '群組在八卦別人分手' });
+  if (c4 === 0) { addMsg({ me: '這是人家的事，別拍了也別傳，刪掉吧。' }); await G.wait(700); await msgs([{ f: '阿宏', t: '好啦好啦 開玩笑的' }, { sys: '阿宏 收回了一則訊息' }]); await think('有人先說，其他人就會停。'); }
+  else if (c4 === 1) { G.phone('阿哲', ''); await msgs([{ me: '凱文還好嗎？' }, { f: 'azhe', t: '他還好啦 只是很難過' }, { f: 'azhe', t: '群組那張照片我叫阿宏刪了 謝謝你問' }]); }
+  else { F.gossip = 1; addMsg({ me: '哈哈' }); await G.wait(700); await think('……按出去之後，突然有點後悔。\n如果被拍的是雅婷，我一定會很生氣。'); }
+  G.phoneClose();
+  await G.card({ icon: '👭', kind: '觀察卡', title: '分手之後，不讓任何一方被公審', sub: '關於：旁觀者', why: '你是在群組看到八卦的朋友。', secs: [
+    { h: '兩個人都可能受傷', p: '分手時，被分手的一方也會難過。把別人的難過拍下來傳到群組，跟轉傳私訊一樣，會讓人更難受。' },
+    { h: '旁觀者能做的', p: '不跟著笑、不轉傳、請大家刪掉；或私下關心當事人。', help: 1 },
+    { h: '如果一直有人起鬨', p: '可以告訴信任的老師。告訴老師，學校就會啟動處理。', help: 1 }] });
+  await banner('第三章 完成', '朋友');
+
+  /* 第四章：凱文去輔導處 */
+  await chapterStart(() => { G.setTime('afternoon', '16:30', '週五'); G.setPlayer('kai', 'counsel', 410, 520, 3); place('huang', 'counsel', 410, 262, 0, { sit: 1 }); place('azhe', 'counsel', 290, 262, 0, { sit: 1 }); });
+  await G.title('第四章', '難過，也可以找人說', '週五 16:30｜輔導處・晤談室　（你是凱文）');
+  await narr('（最後，你又回到凱文。）\n阿哲陪你來輔導處。你在門口站了很久，才敲門。');
+  await goto('counsel', 410, 455, '坐下來', { r: 60 });
+  cine(true, 'huang', 1.2);
+  await say('huang', '阿哲說你這幾天心情很不好。願意來聊，很不容易。');
+  await say('kai', '我是不是很沒用……被分手還這麼難過。');
+  await say('huang', '難過一點都不丟臉。分手是一種失去，會難過、會不甘心，都很正常。');
+  await say('huang', '你在她說不要之後停了下來，這很重要。很多人在這一步走錯：一直傳訊息、去對方學校等、看對方的定位——對另一個人來說，那可能是很可怕的經驗。');
+  if (F.proxy) { await think('……我還請阿哲幫我傳話。'); await say('huang', '請朋友幫忙傳話也一樣。對方說了不要，就讓她安靜，把決定權留給她。'); }
+  if (F.locate) { await think('那天晚上，我也偷看了她的定位。'); await say('huang', '能發現自己差一點越界，然後停下來，也是一種勇氣。'); }
+  const c5 = await choose('', [{ t: '「我還能跟她當朋友嗎？」' }, { t: '「如果我還是很想傳訊息給她怎麼辦？」' }, { t: '「我覺得好像全班都在看我笑話」' }], { logQ: '你最想問老師的事' });
+  if (c5 === 0) await say('huang', '那要看她願不願意，也需要時間。現在先把決定權留給她，照顧好你自己。');
+  else if (c5 === 1) await say('huang', '想傳的時候，先把話寫在備忘錄、找朋友聊，或打 1925 安心專線。想念是你的感受；聯絡，要尊重她的意願。');
+  else await say('huang', '如果有人偷拍、在群組笑你，你也可以告訴老師，學校會處理。你不用一個人撐。');
+  await say('azhe', '走啦，等一下去投籃。今天換你請。');
+  await say('kai', '……好。');
+  cine(false);
+  await banner('第四章 完成', '難過，也可以找人說');
+
+  const slip = F.proxy || F.locate;
+  return G.end({ id: 'respect', title: '結局：尊重與放下', text: (slip ? '凱文也差一點越界——託人傳話、偷看定位——但他發現了，停了下來。' : '') + '凱文在雅婷說不要之後停了下來，也找朋友和老師照顧自己的難過；雅婷整理好自己的界線。' + (F.gossip ? '欣妤在群組裡跟著笑了一下，事後才想到：如果被拍的是自己的朋友呢？' : '欣妤沒有讓任何一方在群組裡被公審。') + '分手很痛，但尊重「不要」，讓兩個人都能好好往前走。想看看如果凱文沒有停下來會怎樣？重玩一次，選別的路。' });
 }

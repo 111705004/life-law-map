@@ -402,7 +402,7 @@ async function storyC(G) {
 
 const STORIES = {
   A: { title: '截圖之後', tag: '核心關卡・分手後私訊截圖被轉到群組', hero: 'yuxiang', mins: '8–10', blurb: '小安和珮珮分開後，小安以前傳的私訊被截圖轉到群組。你要再轉一次，還是讓它停下來？（含被轉傳者視角）', run: storyA, endings: [{ id: 'repair', t: '開始修復' }, { id: 'road', t: '還在路上' }, { id: 'stuck', t: '停在原地' }] },
-  D: { title: '我只是想挽回', tag: '延伸分支・分手後被反覆聯絡或守候', hero: 'kai', mins: '5–7', blurb: '凱文不接受分手，一直傳訊息、到校門口等。先當凱文，再換成雅婷和她的朋友——同一件事，兩種感受。', run: storyD, endings: [{ id: 'respect', t: '尊重與放下' }, { id: 'safe', t: '安全的距離' }, { id: 'risk', t: '差一點的危險' }] },
+  D: { title: '我只是想挽回', tag: '延伸分支・分手後被反覆聯絡或守候', hero: 'kai', mins: '6–8', blurb: '凱文不接受分手，一直傳訊息、到校門口等。先當凱文，再換成雅婷和她的朋友——同一件事，兩種感受。', run: storyD, endings: [{ id: 'respect', t: '尊重與放下' }, { id: 'safe', t: '安全的距離' }, { id: 'risk', t: '差一點的危險' }] },
   B: { title: '只給你看', tag: '短情境・私密影像壓力', hero: 'jiaying', mins: '7–9', blurb: '網路上認識的 Leo 對你很好，直到他開始要一張「只有他能看」的照片。', run: storyB, endings: [{ id: 'line', t: '守住界線' }, { id: 'together', t: '不是一個人' }, { id: 'reach', t: '伸手求助' }] },
   C: { title: '只等你今天', tag: '短情境・網友邀約', hero: 'ziqing', mins: '7–9', blurb: '公會最強的隊友說他剛好來到你住的小鎮，約你放學後單獨到河濱公園見面。', run: storyC, endings: [{ id: 'safe', t: '在現場轉身' }, { id: 'friend', t: '一起面對' }, { id: 'nogo', t: '沒有去的勇氣' }] },
 };
