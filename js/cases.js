@@ -106,6 +106,6 @@ function caseCardHTML(story, c) {
     <div class="ccRow"><b>發生了什麼</b><p>${esc(c.facts)}</p></div>
     <div class="ccRow"><b>法院怎麼說</b><p>${esc(c.court)}</p></div>
     <div class="ccRow"><b>給你的提醒</b><p>${esc(c.lesson)}</p></div>
-    <div class="ccRow src"><b>判決來源</b><p>${esc(c.src.court)} ${esc(c.src.no)} ${esc(c.src.kind)}・${esc(fmtDate(c.src.date))}<br><a href="${c.src.url}" target="_blank" rel="noopener">📄 開啟司法院判決全文 ↗</a><small>全文較長、含法律用語，建議和老師或家人一起閱讀。</small></p></div>
+    <div class="ccRow src"><b>判決來源</b><p>${esc(c.src.court)} ${esc(c.src.no)} ${esc(c.src.kind)}・${esc(fmtDate(c.src.date))}<small>可用這個字號在司法院裁判書系統查詢。</small></p></div>
     <p class="note">案例已去識別化並改寫成適合學生的摘要；法律判斷仍依具體事實與年齡而定。${c.note ? esc(c.note) : ''}遊戲中的選擇，不代表你在真實生活中違法。</p></div>`;
 }
