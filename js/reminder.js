@@ -12,7 +12,7 @@ const REMIND = {
       { id: 'A-f-stop', tags: ['stop', 'support', 'deflect', 'question', 'principle', 'empathy'], t: '對方的私人對話，不是可以公開的東西。看到有人轉傳時，可以先停下來，不再傳出去。' },
       { id: 'A-f-impact', tags: ['mock', 'cheer', 'joke', 'minimize', 'attack'], t: '多轉一次截圖，就多一群人看到；被轉傳的人，收也收不回來。' },
       { id: 'A-f-repair', tags: ['honest', 'apologize', 'apology', 'ally', 'invite'], t: '承認自己的部分、尊重對方需要的時間，是修復的開始。' },
-      { id: 'A-f-help', tags: ['accompany', 'family', 'tell', 'record'], t: '告訴你信任的老師，學校就會啟動處理；求助不是告密。' },
+      { id: 'A-f-help', tags: ['accompany', 'family', 'tell', 'record'], t: '告訴你信任的老師，學校應該依規定處理；求助不是告密。' },
     ],
     action: [
       { id: 'A-a-nolike', tags: ['mock', 'cheer', 'silent', 'joke'], t: '下次看到別人的私訊截圖：不轉傳、不按讚、把它刪掉。' },
@@ -65,7 +65,7 @@ const REMIND = {
     motto: [{ id: 'C-m-1', tags: [], t: '不單獨、不保密、不急著答應。' }],
   },
 };
-const HELP_LINE = '不必獨自解決：告訴你信任的老師，學校就會啟動處理。立即危險撥 110；113 保護專線、1925 安心專線 24 小時；性影像處理中心 02-6605-7373。';
+const HELP_LINE = '不必獨自解決：告訴信任的老師，學校應該依規定處理。立即危險撥 110；113 保護專線、1925 安心專線 24 小時；性影像處理中心 02-6605-7373。';
 
 function reminderCodes() { return [...new Set((G.talkLog || []).map(x => x.intent))]; }
 function rulePick(list, codes) {
@@ -130,7 +130,7 @@ function paintCard(g, W, H, story, rc, measure) {
   pxRect(g, (W - mw) / 2, y, mw, 96, ink); g.fillStyle = bg; g.fillText(rc.motto.t, (W - mw) / 2 + 32, y + (96 - ms) / 2); y += 116;
   sec('▶ 求助入口', HELP_LINE, 22, '#e9fff1', false);
   g.fillStyle = ink; g.font = F(17);
-  const foot = wrapLines(g, '這張小卡只反映一次虛構練習，不是人格測驗、診斷或風險分級。內容為待法律成員審定的示範文字。', W - 80);
+  const foot = wrapLines(g, '這張小卡只反映一次虛構練習，不是人格測驗、診斷或風險分級。內容經團隊法律成員審定；實際情況仍依具體事實判斷。', W - 80);
   foot.forEach((l, i) => g.fillText(l, 40, y + i * 26));
   return y + foot.length * 26 + 36;
 }

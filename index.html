@@ -193,6 +193,16 @@ h3.t{margin:4px 0 12px;font-size:21px;line-height:1.4}
 .cand{position:relative;background:#fff;border-radius:8px;padding:6px 10px;margin-bottom:5px;overflow:hidden;font-size:13px}
 .cand span{position:relative;z-index:1}.cand i{position:absolute;left:0;top:0;bottom:0;background:#e9e3d8;z-index:0}
 .cand.on{font-weight:800;color:#3b4bd1}.cand.on i{background:#dfe3ff}
+.review.ok{background:#e1f3e8!important;color:#1f6b45!important;border-color:#8fcfac!important}
+.caseFold{margin:12px 0;background:#fff4da;border:2px solid #e0b344;padding:8px 12px}.caseFold summary{cursor:pointer;font-weight:800}
+.caseCard{background:#fffdf6;border:3px solid #111;box-shadow:5px 5px 0 #111;padding:12px 14px;margin:10px 0;color:var(--ink)}
+.caseCard .ccHead{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;margin-bottom:6px}
+.caseCard .ccTag{background:#26547c;color:#fff;padding:2px 8px}
+.caseCard .ccConcept{background:#ffd166;border:2px solid #111;padding:0 6px;font-weight:800}
+.caseCard h4{margin:4px 0 8px;font-size:17px}
+.caseCard .ccRow{border-top:2px dashed #d8ccb8;padding:6px 0;font-size:13.5px;line-height:1.6}
+.caseCard .ccRow b{display:block;font-size:12px;color:#8a5a00}
+.caseCard .ccRow p{margin:2px 0}.caseCard .ph{color:#9a8f80}
 #aiPanel .mode.on{background:#e1f3e8;color:#1f6b45;border-color:#8fcfac}
 .src{font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px;background:#f4ede2}.src.model{background:#eef0ff;color:#3b4bd1}
 .spin{display:inline-block;width:10px;height:10px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-1px;margin-right:4px}@keyframes spin{to{transform:rotate(360deg)}}
@@ -421,8 +431,8 @@ body{letter-spacing:.02em}
   <div id="storyList"></div>
   <div class="menuLinks"><button class="aiLink" id="menuAI">🤖 AI 在這裡做什麼？</button><a class="aiLink" href="analysis.html">📊 教育者分析頁（模擬資料）</a></div>
   <div class="status"><span class="st done">已完成</span>核心關卡（轉傳者／被轉傳者）・跟騷延伸分支（行為人／被聯絡者／朋友）・兩個短情境・審定回饋・個人小卡・求助入口
-  <br><span class="st sim">模擬</span>教育者彙總分析頁　<span class="st done">已完成</span>AI 封閉選材（持展示通行碼時由 Claude 挑選；沒有通行碼用固定規則）</div>
-  <div class="foot">校園、校名、人物與事件皆為虛構；情節結果是可能性，不是對真實個案的預言。法律說明皆為待法律成員審定之示範文字 🔍<br>不需要輸入任何文字或個人資料，網站不保存你的選擇。使用展示通行碼時，只有「選項代碼」會送到 AI 服務（Anthropic）組合小卡。右上角隨時有求助入口。</div>
+  <br><span class="st sim">構想</span>時事案例小卡（示意）　<span class="st sim">模擬</span>教育者彙總分析頁　<span class="st done">已完成</span>AI 封閉選材（持展示通行碼時由 Claude 挑選；沒有通行碼用固定規則）</div>
+  <div class="foot">校園、校名、人物與事件皆為虛構；情節結果是可能性，不是對真實個案的預言。法律說明經團隊法律成員審定（2026/11/29），實際適用仍依具體事實與年齡判斷<br>不需要輸入任何文字或個人資料，網站不保存你的選擇。使用展示通行碼時，只有「選項代碼」會送到 AI 服務（Anthropic）組合小卡。右上角隨時有求助入口。</div>
 </div></div>
 
 <div id="end"><div id="endBox"></div></div>
@@ -446,17 +456,27 @@ body{letter-spacing:.02em}
     <div><b>③ 白名單驗證＋回退</b><small>代碼不合格、逾時或沒連線，就改用固定規則組合</small></div>
     <div><b>④ 在你的裝置上產生小卡</b><small>下載只存在你的裝置，不上傳</small></div>
   </div>
-  <div class="two"><div class="do"><b>它會做</b><ul><li>依選擇歷程挑選審定素材</li><li>組合可下載的練習小卡</li><li>未來：輔助整理彙總趨勢（需人工審核）</li></ul></div>
+  <div class="two"><div class="do"><b>它會做</b><ul><li>依選擇歷程挑選審定素材</li><li>組合可下載的練習小卡</li><li>構想：從審定案例庫挑選時事案例小卡</li><li>構想：輔助整理彙總趨勢（需人工審核）</li></ul></div>
   <div class="dont"><b>它不會做</b><ul><li>判斷真實個案或法律定性</li><li>人格測驗、診斷或貼標籤</li><li>生成法律說明</li><li>保存或上傳你的選擇</li></ul></div></div>
   <p class="note"><b>誰會用到 Claude？</b>網址帶有團隊發給的「展示通行碼」時，小卡由 Claude 挑選素材代碼；沒有通行碼、超過每日用量或連線失敗時，一律改用固定規則，遊戲照樣能玩。送出的只有選項代碼，不含任何文字或個資；後端不保存請求，但 AI 服務商會依其政策處理 API 資料。AI 是否比固定規則更貼切，仍待用虛構歷程比較驗證。</p>
   <h3>最近一張小卡怎麼組合的</h3>
   <div id="aiLast"></div>
+  <h3>🔮 未來擴充：時事案例小卡 <small style="font-weight:400;color:#8a5a00">功能構想・尚未完成</small></h3>
+  <p class="lead2">做完選擇後，用一張簡短、親切的案例小卡，讓學生看見類似的議題怎麼出現在真實生活中。</p>
+  <div class="flow">
+    <div><b>① 學生完成情境選擇</b><small>只用選項代碼，不收自由文字或個資</small></div>
+    <div><b>② AI 從核准清單回傳代碼</b><small>案例與提醒素材都經團隊查核、法律成員審定；AI 不即時搜尋新聞、不改寫法律結論</small></div>
+    <div><b>③ 程式檢查代碼並組合小卡</b><small>顯示案例摘要、來源日期、法律提醒與求助入口</small></div>
+    <div><b>④ 沒有合適案例就不硬配</b><small>模型回傳無效或服務失敗時，改顯示固定的練習提醒</small></div>
+  </div>
+  <div id="aiCase"></div>
+  <p class="note">正式案例卡須附可核對的來源與日期，清楚區分新聞事實、情境與教育提醒；學生版採去識別化、年齡適合的摘要，不呈現露骨內容或可辨識未成年人的資訊。上線前也須確認模型供應商與系統紀錄的資料處理方式。</p>
   
 </aside>
 <aside id="help">
   <div style="display:flex;align-items:center"><h2>你不用一個人處理</h2><button class="btn" id="helpClose">✕</button></div>
   <p class="note">這是練習用的虛構情境。如果你現在真的遇到類似的事：</p>
-  <div class="item"><b>👨‍👩‍👧 先找信任的大人</b><p>家長、導師、輔導老師都可以。告訴你信任的老師，學校就會啟動處理。可以這樣開口：「我想跟你說一件事，我需要幫忙。」</p></div>
+  <div class="item"><b>👨‍👩‍👧 先找信任的大人</b><p>家長、導師、輔導老師都可以。老師知道後有義務通報，學校應該依規定處理；你和家長也可以直接向學校申請調查。可以這樣開口：「我想跟你說一件事，我需要幫忙。」</p></div>
   <div class="item"><b>🏫 學校</b><p>導師、輔導室、學務處或教導處（上學日）。也可以用書面向學校申請調查。</p></div>
   <div class="item"><b>📷 私密影像被要求或散布</b><p>衛福部性影像處理中心：熱線 02-6605-7373（每日 09:00–22:00）；線上申訴 24 小時，協助移除下架與保存證據。</p></div>
   <div class="item"><b>📞 113 保護專線</b><p>24 小時、免付費。性騷擾、跟蹤騷擾、兒少保護等通報與社工諮詢。</p></div>
@@ -466,7 +486,7 @@ body{letter-spacing:.02em}
   <p class="note">本工具不是即時支援或通報管道，不會收集你的經歷、姓名或學校。</p>
   <button class="btn pri wide" id="exitBtn">離開情境，回主選單</button>
 </aside>
-<div id="demoNote">Demo 原型｜虛構情境・固定分支・法律說明待審定 🔍</div>
+<div id="demoNote">Demo 原型｜虛構情境・固定分支・法律說明已審定（11/29）</div>
 
 <script src="js/config.js"></script>
 <script src="js/world.js"></script>

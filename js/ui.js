@@ -208,7 +208,7 @@ G.heartbeat = on => { G.heart = on; if (on) { G._hb = setInterval(SFX.heart, 860
 function cardBackHTML(c) {
   return `<div class="kh">${c.kind ? esc(c.kind) : '法律筆記'}・可能性，不是預言</div><h3 class="t">${c.icon} ${esc(c.title)}</h3>
     <div class="aiSay note"><b>📓 為什麼記下這頁</b><span>${esc(c.why)}</span></div>
-    ${c.secs.map(s => `<div class="sec ${s.law ? 'law' : ''} ${s.help ? 'helpS' : ''}"><h4>${s.law ? '⚖️ ' : s.help ? '🤝 ' : '• '}${esc(s.h)}${s.law ? '<span class="review">🔍 待法律成員審定</span>' : ''}</h4><p>${esc(s.p)}</p></div>`).join('')}
+    ${c.secs.map(s => `<div class="sec ${s.law ? 'law' : ''} ${s.help ? 'helpS' : ''}"><h4>${s.law ? '⚖️ ' : s.help ? '🤝 ' : '• '}${esc(s.h)}${s.law ? '<span class="review ok">✓ 法律成員審定</span>' : ''}</h4><p>${esc(s.p)}</p></div>`).join('')}
     <button class="btn pri wide" id="cardOk">收進筆記本，繼續 →</button>`;
 }
 G.card = c => waitFor(res => {
@@ -265,7 +265,7 @@ UI.safetyPause = kind => waitFor(res => {
   box.innerHTML = `<div class="sfIcon">🫶</div><h3>練習先暫停一下</h3>
     <p>${kind === 'pii' ? '你剛剛好像寫到了真實的個人資料。這個練習不需要真名、學校或電話，已經幫你遮起來了。' : '你剛剛寫的話，聽起來可能是你真實的感受或遭遇。如果是這樣，謝謝你說出來——你不用一個人面對。'}</p>
     ${kind === 'pii' ? '' : `<div class="item"><b>👨‍👩‍👧 找一位信任的大人</b>家長、導師、輔導老師都可以。可以這樣開口：「我想跟你說一件事，我需要幫忙。」</div>
-    <div class="item em"><b>🚨 有立即危險時</b>找身邊的大人，或尋求當地緊急協助（例如 110）；保護專線如 113。<span class="review">🔍 待核對</span></div>`}
+    <div class="item em"><b>🚨 有立即危險時</b>找身邊的大人，或撥打 110；113 保護專線 24 小時。</div>`}
     <p class="note">這個遊戲不是通報管道，不會保存你寫的內容。</p>
     <div class="sfBtns"><button class="btn" id="sfHelp">打開求助資訊</button><button class="btn pri" id="sfGo">${kind === 'pii' ? '好，繼續練習' : '這只是練習，繼續'}</button></div>`;
   box.classList.add('show');
@@ -291,10 +291,10 @@ function renderMeter() {
 const QUIZ = {
   A: [{ s: '截圖是對方自己給我的，我再轉出去就沒關係。', a: '不同意', e: '私人對話是傳給特定的人看的；就算是別人給你的，未經同意公開，仍可能侵害隱私與人格權。' },
     { s: '只是跟著笑、沒有轉傳，就跟這件事無關。', a: '不同意', e: '沉默或附和可能被當成默許；不按讚、刪掉截圖、私下關心、告訴老師，都是能做的事。' },
-    { s: '告訴老師私訊被轉傳，就是在告密。', a: '不同意', e: '求助是讓傷害停下來的方法。告訴你信任的老師，學校就會啟動處理。' }],
+    { s: '告訴老師私訊被轉傳，就是在告密。', a: '不同意', e: '求助是讓傷害停下來的方法。老師知道後有義務通報，學校應該依規定處理；你和家長也可以直接向學校申請調查。' }],
   D: [{ s: '一直傳訊息、在校門口等，代表很在乎對方。', a: '不同意', e: '對方說不要之後還反覆聯絡、守候，可能讓對方害怕，甚至構成跟蹤騷擾。' },
     { s: '分手後答應「最後一次見面談清楚」，就能好好結束。', a: '不同意', e: '分手是風險升高的時刻；不要單獨赴約，要談就請大人陪同或約在人多的公開場所。' },
-    { s: '被反覆聯絡時，要自己去法院才能申請保護令。', a: '不同意', e: '你不用自己去法院：爸媽或家人可以幫你申請，警察也可以主動處理。' }],
+    { s: '被反覆聯絡時，要自己去法院才能申請保護令。', a: '不同意', e: '你不用一個人處理：爸媽或家人可以幫你向法院申請保護令，警察也可以主動申請。' }],
   B: [{ s: '傳照片給喜歡的人，只要對方說會刪掉就沒關係。', a: '不同意', e: '照片傳出去就無法收回；「看完就刪」是常見的保證話術。' },
     { s: '如果已經傳過照片，被威脅時是自己的錯。', a: '不同意', e: '責任在要求與威脅的人身上。任何時候求助都不算太晚。' },
     { s: '被威脅散布照片時，最好自己先處理，不要讓大人知道。', a: '不同意', e: '自己處理常常讓對方得寸進尺；保留證據、找大人與平台協助才是保護自己的方式。' }],
@@ -333,6 +333,7 @@ G.end = e => waitFor(async res => {
   $('#endBox').innerHTML = `<div class="kh">${esc(STORIES[G.story].title)}・結局 ${Object.keys(save[G.story]).length}/${all.length}</div>
     <h2>${esc(e.title)}</h2><p class="lead">${esc(e.text)}</p>
     ${sayHTML}${quizHTML}
+    <details class="caseFold"><summary>🔮 功能構想：時事案例小卡（示意，尚未完成）</summary>${caseCardHTML(G.story)}</details>
     <div class="aiReview"><div class="aiHead">📋 這條線的回顧</div>
       ${review.map(t => `<p>${esc(t)}</p>`).join('')}
       ${locked.length ? `<p class="hint">💡 ${esc(HINTS[G.story][locked[0].id])}</p>` : '<p class="hint">🏆 這條線的結局你都看過了。</p>'}
