@@ -74,7 +74,7 @@ function rulePick(list, codes) {
 async function composeReminder(story) {
   const R = REMIND[story], codes = reminderCodes(), t0 = performance.now();
   let pick = { focus: rulePick(R.focus, codes).id, action: rulePick(R.action, codes).id, motto: rulePick(R.motto, codes).id }, source = 'rules', note = '固定規則組合（未連上模型）';
-  const rc0 = rulePickCase(story, codes); let caseId = rc0 ? rc0.id : null, caseSource = 'rules';
+  const rc0 = rulePickCase(story, codes); let caseId = rc0 ? rc0.id : null, caseSource = 'rules', retrieval = null;
   if (AI.endpoint && AI.status.state === 'ready') {
     try {
       const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 8000);
@@ -83,13 +83,16 @@ async function composeReminder(story) {
       const ok = k => R[k].some(x => x.id === j[k]);
       if (r.ok && ok('focus') && ok('action') && ok('motto')) {
         pick = { focus: j.focus, action: j.action, motto: j.motto }; source = 'claude'; note = `Claude 從審定素材中選出代碼（${j.model || ''}），已通過白名單驗證`;
-        if (j.case === 'none') { caseId = null; caseSource = 'claude'; } else if ((CASES[story] || []).some(c => c.id === j.case)) { caseId = j.case; caseSource = 'claude'; }
+        if (j.case === 'none') { caseId = null; caseSource = 'claude'; }
+        else if ((CASES[story] || []).some(c => c.id === j.case)) { caseId = j.case; caseSource = 'claude'; }
+        else if (validCaseRecord(j.caseRecord, story, j.case)) { (CASES[story] = CASES[story] || []).push(j.caseRecord); caseId = j.case; caseSource = 'claude'; }
+        retrieval = j.retrieval && Array.isArray(j.retrieval.cands) ? j.retrieval : null;
       }
       else note = ({ daily_limit: '今日 AI 用量已達上限', rate_limited: '請求太頻繁', bad_access_code: '通行碼不正確', no_api_key: '後端尚未設定 API 金鑰' }[j.error] || '模型輸出不合格或後端錯誤') + '，已回退固定規則';
     } catch (e) { note = '模型連線失敗或逾時，已回退固定規則'; }
   }
   const get = (k) => R[k].find(x => x.id === pick[k]);
-  AI.lastCard = { story, codes, pick, source, note, caseId, caseSource, ms: Math.round(performance.now() - t0) };
+  AI.lastCard = { story, codes, pick, source, note, caseId, caseSource, retrieval, ms: Math.round(performance.now() - t0) };
   G.lastCase = (CASES[story] || []).find(c => c.id === caseId) || null;
   renderAIPanel();
   return { focus: get('focus'), action: get('action'), motto: get('motto'), source, note, case: G.lastCase };

@@ -24,3 +24,11 @@ simple = { limit = 10, period = 60 }
 [[kv_namespaces]]
 binding = "LIMITS"
 id = "e3ddf746c80b45a791fbec6a8e800811"
+
+# RAG：Workers AI（embedding）＋ Vectorize（審定判決庫的向量索引）
+[ai]
+binding = "AI"
+
+[[vectorize]]
+binding = "VECTORIZE"
+index_name = "lawmap-cases"

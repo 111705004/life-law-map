@@ -467,12 +467,12 @@ body{letter-spacing:.02em}
   <p class="lead2">做完選擇後，用一張簡短、親切的案例小卡，讓你看見類似的事在真實生活中怎麼發生、法院怎麼看。案例都整理自<b>司法院裁判書系統的真實判決</b>，並附上判決全文連結。</p>
   <div class="flow">
     <div><b>① 你完成情境選擇</b><small>只用選項代碼，不收自由文字或個資</small></div>
-    <div><b>② AI 從核准清單回傳案例代碼</b><small>只能挑團隊核對過判決原文的案例，或回答「沒有合適的」；AI 不即時搜尋、不改寫法律結論</small></div>
+    <div><b>② RAG：先檢索、再挑選</b><small>用向量檢索在審定判決庫裡找出和你的選擇最相近的 3 則，再由 Claude 挑一則或回答「沒有合適的」；不即時搜尋網路、不改寫法律結論</small></div>
     <div><b>③ 程式檢查代碼並組合小卡</b><small>顯示發生了什麼、法院怎麼說、給你的提醒、判決來源與日期</small></div>
     <div><b>④ 沒有合適案例就不硬配</b><small>模型回傳無效或服務失敗時，改用固定規則；仍沒有就顯示固定提醒</small></div>
   </div>
   <div id="aiCase"></div>
-  <p class="note">學生版摘要已去識別化、不含露骨內容；案例摘要須經法律成員審定，未審定前會標示「摘要待法律成員審定」。下一步：以 RAG 從更大的審定判決庫檢索候選案例，再由模型在候選中挑選，擴充每條情境線的案例。</p>
+  <p class="note">學生版摘要已去識別化、不含露骨內容；案例摘要須經法律成員審定，未審定前會標示「摘要待法律成員審定」。判決庫目前 8 則（判決都在司法院裁判書系統核對過）；檢索使用 Cloudflare Workers AI 的多語 embedding 與 Vectorize 向量索引，判決庫更新後會自動重建索引。</p>
 </aside>
 <aside id="help">
   <div style="display:flex;align-items:center"><h2>你不用一個人處理</h2><button class="btn" id="helpClose">✕</button></div>

@@ -217,7 +217,7 @@ const AI = {
 };
 
 function renderAIPanel() {
-  const ce = $('#aiCase'); if (ce) { const lc = AI.lastCard; ce.innerHTML = lc ? `<div class="aiRow"><b>這次挑出的案例</b><p>${lc.caseId ? esc(lc.caseId) : '沒有合適案例（不硬配）'}　<span class="src ${lc.caseSource === 'claude' ? 'model' : ''}">${lc.caseSource === 'claude' ? '由 Claude 挑選' : '固定規則'}</span></p><p class="note">候選：${(CASES[lc.story] || []).map(c => esc(c.id)).join('、') || '（此情境線尚無核准案例）'}</p></div>` + caseCardHTML(lc.story, (CASES[lc.story] || []).find(c => c.id === lc.caseId)) : '<p class="note">走完一條線後，這裡會顯示這次挑出的案例。</p>'; }
+  const ce = $('#aiCase'); if (ce) { const lc = AI.lastCard; ce.innerHTML = lc ? `<div class="aiRow"><b>這次挑出的案例</b><p>${lc.caseId ? esc(lc.caseId) : '沒有合適案例（不硬配）'}　<span class="src ${lc.caseSource === 'claude' ? 'model' : ''}">${lc.caseSource === 'claude' ? '由 Claude 挑選' : '固定規則'}</span></p>${lc.retrieval ? `<p class="note">🔎 檢索（${esc(lc.retrieval.mode)}・判決庫版本 ${esc(lc.retrieval.version || '')}）：${lc.retrieval.cands.map((x, i) => `${i + 1}. ${esc(x.id)}（相似度 ${x.vec == null ? '—' : x.vec}、標籤 ${x.tag}）`).join('；') || '沒有候選'}</p>` : `<p class="note">候選（固定規則）：${(CASES[lc.story] || []).map(c => esc(c.id)).join('、') || '（此情境線尚無核准案例）'}</p>`}</div>` + caseCardHTML(lc.story, (CASES[lc.story] || []).find(c => c.id === lc.caseId)) : '<p class="note">走完一條線後，這裡會顯示這次挑出的案例。</p>'; }
   const el = $('#aiLast'); if (!el) return;
   const d = AI.lastCard;
   $('#aiMode').textContent = AI.modeLabel();
