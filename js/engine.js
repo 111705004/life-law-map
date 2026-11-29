@@ -67,6 +67,7 @@ addEventListener('keydown', e => {
   if (e.key === 'Escape') UI.togglePause();
   if (/^[1-4]$/.test(e.key)) UI.pickKey(+e.key - 1);
   if (e.key.toLowerCase() === 'p' || e.key === 'Tab') { e.preventDefault(); UI.togglePhone(); }
+  if (e.key.toLowerCase() === 'f' && G.obj) { e.preventDefault(); UI.fastTravel(); }
 });
 addEventListener('keyup', e => keys[e.key.toLowerCase()] = 0);
 cvs.addEventListener('pointerdown', e => {

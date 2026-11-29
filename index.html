@@ -21,6 +21,8 @@ button{font-family:inherit;cursor:pointer}
 #obj small{display:block;font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:800}
 #objText{font-size:16px;font-weight:700;line-height:1.45;text-shadow:0 1px 2px #000}
 #objDist{font-size:12px;color:#cfd3d8;margin-left:8px}
+#objGo{display:block;margin-top:8px;font:inherit;font-size:14px;font-weight:800;color:#1b1b2f;background:#ffd166;border:3px solid #111;box-shadow:3px 3px 0 #111;padding:4px 10px;cursor:pointer}
+#objGo:hover{background:#ffe08a}#objGo:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}#objGo kbd{font-size:11px;background:#fff;border:2px solid #111;padding:0 4px;margin-left:4px}
 #topR{position:absolute;top:14px;right:14px;display:flex;gap:8px;align-items:flex-start}
 #clock{background:rgba(10,10,14,.75);border-radius:12px;padding:6px 12px;text-align:right;line-height:1.1;min-width:84px}
 #clock b{display:block;font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
@@ -394,7 +396,7 @@ body{letter-spacing:.02em}
 <canvas id="game"></canvas>
 
 <div id="hud">
-  <div id="obj"><small>任務</small><span id="objText"></span><span id="objDist"></span></div>
+  <div id="obj"><small>任務</small><span id="objText"></span><span id="objDist"></span><button id="objGo" class="p" title="直接移動到任務地點（F）">⏩ 快速前往 <kbd>F</kbd></button></div>
   <div id="topR" class="p">
     <div id="clock"><b>07:38</b><small>週一</small></div>
     <button class="hb" id="phoneBtn" title="手機 (P)">📱</button>
@@ -406,7 +408,7 @@ body{letter-spacing:.02em}
   <div id="countdown"></div>
   <div id="meter"></div>
   <div id="minimapWrap"><canvas id="minimap" width="340" height="340"></canvas></div>
-  <div id="keys"><kbd>WASD</kbd>/<kbd>方向鍵</kbd> 移動　<kbd>Shift</kbd> 跑　<kbd>E</kbd>/<kbd>空白</kbd> 對話・繼續　<kbd>P</kbd> 手機<br>也可以直接點地面移動</div>
+  <div id="keys"><kbd>WASD</kbd>/<kbd>方向鍵</kbd> 移動　<kbd>Shift</kbd> 跑　<kbd>E</kbd>/<kbd>空白</kbd> 對話・繼續　<kbd>P</kbd> 手機　<kbd>F</kbd> 快速前往任務地點<br>也可以直接點地面移動</div>
 </div>
 <div id="hint">對話</div>
 <div id="offArrow"></div>

@@ -162,6 +162,18 @@ G.goto = (map, x, y, label, o = {}) => waitFor(res => {
   const chk = () => { if (!G.obj) return; if (player && curMap === map && Math.hypot(player.x - x, player.y - y) < G.obj.r) { G.obj = null; $('#obj').classList.remove('show'); G.lock(true); res(); } else G._chk = requestAnimationFrame(chk); };
   chk();
 });
+/* 快速前往：直接移動到任務地點（跨地圖時走一般的轉場） */
+UI.fastTravel = async () => {
+  if (G._ftWait) return; G._ftWait = 1;
+  try { for (let i = 0; i < 60 && G._ft; i++) await sleepRaw(50); } finally { G._ftWait = 0; } // 前一次轉場還沒結束就等它
+  const o = G.obj; if (!o || !player || G._ft || !G.free) return;
+  G._ft = 1; clickTarget = null;
+  try {
+    if (curMap !== o.map) await travel(o.map, o.x, o.y);
+    else { G.free = false; await UI.fade(1); player.x = o.x; player.y = o.y; player.moving = false; cam.x = o.x; cam.y = o.y; await UI.fade(0); if (!G.locked) G.free = true; }
+  } finally { G._ft = 0; }
+};
+$('#objGo').onclick = e => { e.stopPropagation(); UI.fastTravel(); };
 G.objective = (label) => { $('#objText').textContent = label; $('#obj').classList.add('show'); };
 
 /* ---------- actors ---------- */
@@ -359,6 +371,7 @@ $('#aiBtn').onclick = UI.openAI; $('#aiClose').onclick = UI.closeAI; $('#menuAI'
 /* ---------- tick ---------- */
 UI.tick = dt => {
   const B = document.body.classList; B.toggle('talking', dlg.classList.contains('show') || $('#choices').classList.contains('show')); B.toggle('phoneOn', phoneOpen); B.toggle('cine', $('#lbBot').classList.contains('on'));
+  $('#objGo').style.display = G.obj && G.free ? '' : 'none';
   if (G.obj && player) {
     const wp = G.waypoint(); let d = '';
     if (wp && wp.map === curMap) d = Math.round(Math.hypot(player.x - wp.x, player.y - wp.y) / 10) + ' m';
