@@ -60,16 +60,18 @@ const cars = [];
 
 /* ---------- input ---------- */
 const keys = {}; let clickTarget = null;
+// 用實體按鍵位置判斷（e.code），中文／注音輸入法開著時也能操作
+const keyName = e => (e.code && /^Key[A-Z]$/.test(e.code)) ? e.code.slice(3).toLowerCase() : (e.code === 'Space' ? ' ' : (e.key || '').toLowerCase());
 addEventListener('keydown', e => {
   if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
-  keys[e.key.toLowerCase()] = 1;
-  if (['e', ' ', 'enter'].includes(e.key.toLowerCase())) { if (UI.advance()) e.preventDefault(); else tryInteract(); }
+  const k = keyName(e); keys[k] = 1; if (k !== (e.key || '').toLowerCase()) keys[(e.key || '').toLowerCase()] = 1;
+  if (['e', ' ', 'enter'].includes(k)) { if (UI.advance()) e.preventDefault(); else tryInteract(); }
   if (e.key === 'Escape') UI.togglePause();
   if (/^[1-4]$/.test(e.key)) UI.pickKey(+e.key - 1);
-  if (e.key.toLowerCase() === 'p' || e.key === 'Tab') { e.preventDefault(); UI.togglePhone(); }
-  if (e.key.toLowerCase() === 'f' && G.obj) { e.preventDefault(); UI.fastTravel(); }
+  if (k === 'p' || e.key === 'Tab') { e.preventDefault(); UI.togglePhone(); }
+  if (k === 'f' && G.obj) { e.preventDefault(); UI.fastTravel(); }
 });
-addEventListener('keyup', e => keys[e.key.toLowerCase()] = 0);
+addEventListener('keyup', e => { keys[keyName(e)] = 0; keys[(e.key || '').toLowerCase()] = 0; });
 cvs.addEventListener('pointerdown', e => {
   if (UI.advance()) return;
   if (!G.free || !player) return;
