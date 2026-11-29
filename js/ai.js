@@ -216,26 +216,8 @@ const AI = {
   },
 };
 
-/* ---------- 未來擴充：時事案例小卡（功能構想・示意，尚未串接） ---------- */
-const CASE_DEMO = {
-  A: { tag: '私訊轉傳', title: '轉傳之前，先停一下', body: '私人對話傳給你看，不一定表示對方同意你把它公開。如果已經轉傳，可以先停止繼續傳播，並找信任的大人討論接下來怎麼做。' },
-  D: { tag: '分手後的聯絡', title: '對方說不要，就停下來', body: '分手後一直傳訊息、在校門口等、查看對方的位置，可能讓對方害怕；符合法定要件時，也可能構成跟蹤騷擾。被聯絡的人可以保存紀錄、關閉共享定位，並找信任的大人。' },
-  B: { tag: '私密影像', title: '「只給你看」也可能被傳出去', body: '被要求拍攝、傳送的學生，在法律上是被保護的一方。被威脅時，先保存證據、不要回應，並找信任的大人；也可以請性影像處理中心協助下架。' },
-  C: { tag: '網友邀約', title: '先讓信任的人知道', body: '網路上的年齡和身分不一定是真的。要求保密、一直催促、約單獨見面，都是警訊。只是約見面不一定違法，但先讓信任的大人知道，是保護自己的方法。' },
-};
-function caseCardHTML(story) {
-  const c = CASE_DEMO[story]; if (!c) return '';
-  return `<div class="caseCard"><div class="ccHead"><span class="ccTag">📰 案例小卡・${esc(c.tag)}</span><span class="ccConcept">功能構想・示意</span></div>
-    <h4>${esc(c.title)}</h4>
-    <div class="ccRow"><b>案例摘要</b><p class="ph">（正式版：經團隊查核、法律成員審定的去識別化真實案例摘要）</p></div>
-    <div class="ccRow"><b>來源與日期</b><p class="ph">（正式版：可核對的原始來源與日期）</p></div>
-    <div class="ccRow"><b>給你的提醒</b><p>${esc(c.body)}</p></div>
-    <div class="ccRow"><b>需要幫忙時</b><p>${esc(HELP_LINE)}</p></div>
-    <p class="note">示意文字，並非特定真實案例。法律判斷仍須依具體事實與年齡；遊戲中的選擇，不代表你在真實生活中違法。</p></div>`;
-}
-
 function renderAIPanel() {
-  const ce = $('#aiCase'); if (ce) ce.innerHTML = caseCardHTML(G.story || (AI.lastCard && AI.lastCard.story) || 'A');
+  const ce = $('#aiCase'); if (ce) { const lc = AI.lastCard; ce.innerHTML = lc ? `<div class="aiRow"><b>這次挑出的案例</b><p>${lc.caseId ? esc(lc.caseId) : '沒有合適案例（不硬配）'}　<span class="src ${lc.caseSource === 'claude' ? 'model' : ''}">${lc.caseSource === 'claude' ? '由 Claude 挑選' : '固定規則'}</span></p><p class="note">候選：${(CASES[lc.story] || []).map(c => esc(c.id)).join('、') || '（此情境線尚無核准案例）'}</p></div>` + caseCardHTML(lc.story, (CASES[lc.story] || []).find(c => c.id === lc.caseId)) : '<p class="note">走完一條線後，這裡會顯示這次挑出的案例。</p>'; }
   const el = $('#aiLast'); if (!el) return;
   const d = AI.lastCard;
   $('#aiMode').textContent = AI.modeLabel();

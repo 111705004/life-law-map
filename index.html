@@ -194,6 +194,8 @@ h3.t{margin:4px 0 12px;font-size:21px;line-height:1.4}
 .cand span{position:relative;z-index:1}.cand i{position:absolute;left:0;top:0;bottom:0;background:#e9e3d8;z-index:0}
 .cand.on{font-weight:800;color:#3b4bd1}.cand.on i{background:#dfe3ff}
 .review.ok{background:#e1f3e8!important;color:#1f6b45!important;border-color:#8fcfac!important}
+.rmCase{margin-top:12px;text-align:left}.rmCaseHead{color:var(--ink);font-weight:800;margin-bottom:4px;font-size:16px}.rmCaseHead small{display:block;font-weight:400;color:#6b5f50;font-size:12px}
+.caseCard .ccConcept.ok{background:#e1f3e8}.caseCard.none{background:#f4f1ea}.caseCard .src a{display:inline-block;margin-top:4px;color:#26547c;font-weight:800}.caseCard .src small{display:block;color:#8a7f70;font-size:11.5px}
 .caseFold{margin:12px 0;background:#fff4da;border:2px solid #e0b344;padding:8px 12px}.caseFold summary{cursor:pointer;font-weight:800}
 .caseCard{background:#fffdf6;border:3px solid #111;box-shadow:5px 5px 0 #111;padding:12px 14px;margin:10px 0;color:var(--ink)}
 .caseCard .ccHead{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;margin-bottom:6px}
@@ -431,7 +433,7 @@ body{letter-spacing:.02em}
   <div id="storyList"></div>
   <div class="menuLinks"><button class="aiLink" id="menuAI">🤖 AI 在這裡做什麼？</button><a class="aiLink" href="analysis.html">📊 教育者分析頁（模擬資料）</a></div>
   <div class="status"><span class="st done">已完成</span>核心關卡（轉傳者／被轉傳者）・跟騷延伸分支（行為人／被聯絡者／朋友）・兩個短情境・審定回饋・個人小卡・求助入口
-  <br><span class="st sim">構想</span>時事案例小卡（示意）　<span class="st sim">模擬</span>教育者彙總分析頁　<span class="st done">已完成</span>AI 封閉選材（持展示通行碼時由 Claude 挑選；沒有通行碼用固定規則）</div>
+  <br><span class="st done">已完成</span>真實判決案例小卡（附判決連結）　<span class="st sim">模擬</span>教育者彙總分析頁　<span class="st done">已完成</span>AI 封閉選材（持展示通行碼時由 Claude 挑選；沒有通行碼用固定規則）</div>
   <div class="foot">校園、校名、人物與事件皆為虛構；情節結果是可能性，不是對真實個案的預言。法律說明經團隊法律成員審定（2026/11/29），實際適用仍依具體事實與年齡判斷<br>不需要輸入任何文字或個人資料，網站不保存你的選擇。使用展示通行碼時，只有「選項代碼」會送到 AI 服務（Anthropic）組合小卡。右上角隨時有求助入口。</div>
 </div></div>
 
@@ -456,22 +458,21 @@ body{letter-spacing:.02em}
     <div><b>③ 白名單驗證＋回退</b><small>代碼不合格、逾時或沒連線，就改用固定規則組合</small></div>
     <div><b>④ 在你的裝置上產生小卡</b><small>下載只存在你的裝置，不上傳</small></div>
   </div>
-  <div class="two"><div class="do"><b>它會做</b><ul><li>依選擇歷程挑選審定素材</li><li>組合可下載的練習小卡</li><li>構想：從審定案例庫挑選時事案例小卡</li><li>構想：輔助整理彙總趨勢（需人工審核）</li></ul></div>
+  <div class="two"><div class="do"><b>它會做</b><ul><li>依選擇歷程挑選審定素材</li><li>組合可下載的練習小卡</li><li>從核准的真實判決案例中挑選案例小卡</li><li>未來：輔助整理彙總趨勢（需人工審核）</li></ul></div>
   <div class="dont"><b>它不會做</b><ul><li>判斷真實個案或法律定性</li><li>人格測驗、診斷或貼標籤</li><li>生成法律說明</li><li>保存或上傳你的選擇</li></ul></div></div>
   <p class="note"><b>誰會用到 Claude？</b>網址帶有團隊發給的「展示通行碼」時，小卡由 Claude 挑選素材代碼；沒有通行碼、超過每日用量或連線失敗時，一律改用固定規則，遊戲照樣能玩。送出的只有選項代碼，不含任何文字或個資；後端不保存請求，但 AI 服務商會依其政策處理 API 資料。AI 是否比固定規則更貼切，仍待用虛構歷程比較驗證。</p>
   <h3>最近一張小卡怎麼組合的</h3>
   <div id="aiLast"></div>
-  <h3>🔮 未來擴充：時事案例小卡 <small style="font-weight:400;color:#8a5a00">功能構想・尚未完成</small></h3>
-  <p class="lead2">做完選擇後，用一張簡短、親切的案例小卡，讓學生看見類似的議題怎麼出現在真實生活中。</p>
+  <h3>📰 真實案例小卡</h3>
+  <p class="lead2">做完選擇後，用一張簡短、親切的案例小卡，讓你看見類似的事在真實生活中怎麼發生、法院怎麼看。案例都整理自<b>司法院裁判書系統的真實判決</b>，並附上判決全文連結。</p>
   <div class="flow">
-    <div><b>① 學生完成情境選擇</b><small>只用選項代碼，不收自由文字或個資</small></div>
-    <div><b>② AI 從核准清單回傳代碼</b><small>案例與提醒素材都經團隊查核、法律成員審定；AI 不即時搜尋新聞、不改寫法律結論</small></div>
-    <div><b>③ 程式檢查代碼並組合小卡</b><small>顯示案例摘要、來源日期、法律提醒與求助入口</small></div>
-    <div><b>④ 沒有合適案例就不硬配</b><small>模型回傳無效或服務失敗時，改顯示固定的練習提醒</small></div>
+    <div><b>① 你完成情境選擇</b><small>只用選項代碼，不收自由文字或個資</small></div>
+    <div><b>② AI 從核准清單回傳案例代碼</b><small>只能挑團隊核對過判決原文的案例，或回答「沒有合適的」；AI 不即時搜尋、不改寫法律結論</small></div>
+    <div><b>③ 程式檢查代碼並組合小卡</b><small>顯示發生了什麼、法院怎麼說、給你的提醒、判決來源與日期</small></div>
+    <div><b>④ 沒有合適案例就不硬配</b><small>模型回傳無效或服務失敗時，改用固定規則；仍沒有就顯示固定提醒</small></div>
   </div>
   <div id="aiCase"></div>
-  <p class="note">正式案例卡須附可核對的來源與日期，清楚區分新聞事實、情境與教育提醒；學生版採去識別化、年齡適合的摘要，不呈現露骨內容或可辨識未成年人的資訊。上線前也須確認模型供應商與系統紀錄的資料處理方式。</p>
-  
+  <p class="note">學生版摘要已去識別化、不含露骨內容；案例摘要須經法律成員審定，未審定前會標示「摘要待法律成員審定」。下一步：以 RAG 從更大的審定判決庫檢索候選案例，再由模型在候選中挑選，擴充每條情境線的案例。</p>
 </aside>
 <aside id="help">
   <div style="display:flex;align-items:center"><h2>你不用一個人處理</h2><button class="btn" id="helpClose">✕</button></div>
@@ -495,6 +496,7 @@ body{letter-spacing:.02em}
 <script src="js/ui.js"></script>
 <script src="js/ai.js"></script>
 <script src="js/reminder.js"></script>
+<script src="js/cases.js"></script>
 <script src="js/story_core.js"></script>
 <script src="js/story.js"></script>
 <script>toMenu(); AI.checkHealth();

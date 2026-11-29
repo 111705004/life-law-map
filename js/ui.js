@@ -333,7 +333,7 @@ G.end = e => waitFor(async res => {
   $('#endBox').innerHTML = `<div class="kh">${esc(STORIES[G.story].title)}・結局 ${Object.keys(save[G.story]).length}/${all.length}</div>
     <h2>${esc(e.title)}</h2><p class="lead">${esc(e.text)}</p>
     ${sayHTML}${quizHTML}
-    <details class="caseFold"><summary>🔮 功能構想：時事案例小卡（示意，尚未完成）</summary>${caseCardHTML(G.story)}</details>
+    <details class="caseFold" open><summary>📰 這次的真實案例小卡</summary>${caseCardHTML(G.story, G.lastCase)}</details>
     <div class="aiReview"><div class="aiHead">📋 這條線的回顧</div>
       ${review.map(t => `<p>${esc(t)}</p>`).join('')}
       ${locked.length ? `<p class="hint">💡 ${esc(HINTS[G.story][locked[0].id])}</p>` : '<p class="hint">🏆 這條線的結局你都看過了。</p>'}
@@ -383,7 +383,7 @@ function resetWorld() {
   for (const id in actors) if (!id.startsWith('amb') && !id.startsWith('bb')) removeActor(id);
   G.obj = null; G.flags = {}; G.log = []; G.cards = []; G.heartbeat(false); G.countdown(0); G.cine(false); G.phoneClose(); phBody.innerHTML = '';
   $('#obj').classList.remove('show'); dlg.className = ''; $('#choices').classList.remove('show'); $('#timerBar').classList.remove('show');
-  typing = null; dlgResolve = null; pickFn = null; player = null; AI.tagCount = {}; AI.last = null; AI.lastCard = null; G.talkLog = []; G.quizAns = {}; G.meterHide(); $('#coach').classList.remove('show'); $('#safety').classList.remove('show'); $('#reminder').classList.remove('show'); $('#quiz').classList.remove('show');
+  typing = null; dlgResolve = null; pickFn = null; player = null; AI.tagCount = {}; AI.last = null; AI.lastCard = null; G.talkLog = []; G.quizAns = {}; G.extraCodes = []; G.lastCase = null; G.meterHide(); $('#coach').classList.remove('show'); $('#safety').classList.remove('show'); $('#reminder').classList.remove('show'); $('#quiz').classList.remove('show');
 }
 function toMenu() {
   resetWorld(); G.story = null; flyover = true; curMap = 'campus'; setPhase('afternoon');

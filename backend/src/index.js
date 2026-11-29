@@ -24,7 +24,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import REMIND from './remind.json';
 
 const DEFAULT_MODEL = 'claude-opus-5-5';
-const ALL_TAGS = new Set(Object.values(REMIND).flatMap(R => ['focus', 'action', 'motto'].flatMap(k => R[k].flatMap(x => x.tags))));
+const ALL_TAGS = new Set(Object.values(REMIND).flatMap(R => ['focus', 'action', 'motto', 'cases'].flatMap(k => (R[k] || []).flatMap(x => x.tags))));
 
 const SYSTEM = `你是教育遊戲「LawMap｜人生法律地圖・交友篇」的練習小卡選材器。國高中生在虛構的校園交友情境中做了選擇，遊戲要給他一張「本次練習提醒小卡」。
 
@@ -33,6 +33,7 @@ const SYSTEM = `你是教育遊戲「LawMap｜人生法律地圖・交友篇」�
 - focus：最貼近玩家這次經歷、最值得帶走的練習提醒
 - action：玩家下一次最用得上的一個具體行動
 - motto：最好記、最貼切的口訣
+- case：從「真實判決案例」候選中，挑一則和玩家這次處境最相關、最能讓他理解影響的案例；如果沒有夠貼近的，回傳 none，不要硬配
 
 原則：
 - 玩家若有可能傷害別人的選擇（例如 mock、cheer、joke），挑能讓他看見影響、並給出可行替代行動的素材，不挑責備或貼標籤的角度。
@@ -92,11 +93,11 @@ export default {
     const ids = k => R[k].map(x => x.id);
     const payload = {
       情境線: body.story, 玩家這次的選擇代碼: codes,
-      候選素材: Object.fromEntries(['focus', 'action', 'motto'].map(k => [k, R[k].map(x => ({ 代碼: x.id, 內容: x.t, 適合的選擇: x.tags }))])),
+      候選素材: Object.fromEntries(['focus', 'action', 'motto', 'cases'].map(k => [k === 'cases' ? 'case' : k, (R[k] || []).map(x => ({ 代碼: x.id, 內容: x.t, 適合的選擇: x.tags }))])),
     };
     const schema = {
-      type: 'object', additionalProperties: false, required: ['focus', 'action', 'motto'],
-      properties: { focus: { type: 'string', enum: ids('focus') }, action: { type: 'string', enum: ids('action') }, motto: { type: 'string', enum: ids('motto') } },
+      type: 'object', additionalProperties: false, required: ['focus', 'action', 'motto', 'case'],
+      properties: { focus: { type: 'string', enum: ids('focus') }, action: { type: 'string', enum: ids('action') }, motto: { type: 'string', enum: ids('motto') }, case: { type: 'string', enum: [...(R.cases || []).map(x => x.id), 'none'] } },
     };
     const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 7000 });
     try {
@@ -111,7 +112,8 @@ export default {
       const text = resp.content.filter(b => b.type === 'text').map(b => b.text).join('');
       let out; try { out = JSON.parse(text); } catch { return json({ error: 'bad_model_output' }, 502, cors); }
       if (!['focus', 'action', 'motto'].every(k => ids(k).includes(out[k]))) return json({ error: 'not_in_whitelist' }, 502, cors);
-      return json({ focus: out.focus, action: out.action, motto: out.motto, source: 'claude', model: resp.model }, 200, cors);
+      const caseId = out.case === 'none' || (R.cases || []).some(x => x.id === out.case) ? out.case : 'none';
+      return json({ focus: out.focus, action: out.action, motto: out.motto, case: caseId, source: 'claude', model: resp.model }, 200, cors);
     } catch (e) {
       if (e instanceof Anthropic.RateLimitError) return json({ error: 'upstream_rate_limited' }, 429, cors);
       if (e instanceof Anthropic.AuthenticationError) return json({ error: 'bad_api_key' }, 502, cors);

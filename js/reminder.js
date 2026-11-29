@@ -34,7 +34,7 @@ const REMIND = {
     action: [
       { id: 'D-a-record', tags: ['refuse', 'silent'], t: '把訊息和通話紀錄都截圖保存，關掉共享定位。' },
       { id: 'D-a-company', tags: ['tell', 'meet'], t: '分手後不單獨赴約；上下學請朋友或家人陪。' },
-      { id: 'D-a-talk', tags: ['chase', 'wait', 'locate', 'respect'], t: '想挽回、很難過的時候，先找朋友或輔導老師聊聊，而不是一直聯絡對方。' },
+      { id: 'D-a-talk', tags: ['chase', 'wait', 'locate', 'respect', 'proxy'], t: '想挽回、很難過的時候，先找朋友或輔導老師聊聊，而不是一直聯絡對方。' },
     ],
     motto: [{ id: 'D-m-1', tags: [], t: '說不要、存紀錄、找人陪。' }],
   },
@@ -67,27 +67,32 @@ const REMIND = {
 };
 const HELP_LINE = '不必獨自解決：告訴信任的老師，學校應該依規定處理。立即危險撥 110；113 保護專線、1925 安心專線 24 小時；性影像處理中心 02-6605-7373。';
 
-function reminderCodes() { return [...new Set((G.talkLog || []).map(x => x.intent))]; }
+function reminderCodes() { return [...new Set([...(G.talkLog || []).map(x => x.intent), ...(G.extraCodes || [])])]; }
 function rulePick(list, codes) {
   return list.map((c, i) => ({ c, i, s: c.tags.reduce((n, t) => n + (codes.includes(t) ? 1 : 0), 0) })).sort((a, b) => b.s - a.s || a.i - b.i)[0].c;
 }
 async function composeReminder(story) {
   const R = REMIND[story], codes = reminderCodes(), t0 = performance.now();
   let pick = { focus: rulePick(R.focus, codes).id, action: rulePick(R.action, codes).id, motto: rulePick(R.motto, codes).id }, source = 'rules', note = '固定規則組合（未連上模型）';
+  const rc0 = rulePickCase(story, codes); let caseId = rc0 ? rc0.id : null, caseSource = 'rules';
   if (AI.endpoint && AI.status.state === 'ready') {
     try {
       const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 8000);
       const r = await fetch(AI.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Access-Code': window.LM_AI_CODE || '' }, body: JSON.stringify({ story, codes }), signal: ctl.signal });
       clearTimeout(to); const j = await r.json().catch(() => ({}));
       const ok = k => R[k].some(x => x.id === j[k]);
-      if (r.ok && ok('focus') && ok('action') && ok('motto')) { pick = { focus: j.focus, action: j.action, motto: j.motto }; source = 'claude'; note = `Claude 從審定素材中選出代碼（${j.model || ''}），已通過白名單驗證`; }
+      if (r.ok && ok('focus') && ok('action') && ok('motto')) {
+        pick = { focus: j.focus, action: j.action, motto: j.motto }; source = 'claude'; note = `Claude 從審定素材中選出代碼（${j.model || ''}），已通過白名單驗證`;
+        if (j.case === 'none') { caseId = null; caseSource = 'claude'; } else if ((CASES[story] || []).some(c => c.id === j.case)) { caseId = j.case; caseSource = 'claude'; }
+      }
       else note = ({ daily_limit: '今日 AI 用量已達上限', rate_limited: '請求太頻繁', bad_access_code: '通行碼不正確', no_api_key: '後端尚未設定 API 金鑰' }[j.error] || '模型輸出不合格或後端錯誤') + '，已回退固定規則';
     } catch (e) { note = '模型連線失敗或逾時，已回退固定規則'; }
   }
   const get = (k) => R[k].find(x => x.id === pick[k]);
-  AI.lastCard = { story, codes, pick, source, note, ms: Math.round(performance.now() - t0) };
+  AI.lastCard = { story, codes, pick, source, note, caseId, caseSource, ms: Math.round(performance.now() - t0) };
+  G.lastCase = (CASES[story] || []).find(c => c.id === caseId) || null;
   renderAIPanel();
-  return { focus: get('focus'), action: get('action'), motto: get('motto'), source, note };
+  return { focus: get('focus'), action: get('action'), motto: get('motto'), source, note, case: G.lastCase };
 }
 
 /* ---------- 在裝置端畫出像素風小卡（可下載 PNG，不上傳） ---------- */
@@ -139,6 +144,7 @@ G.reminder = story => waitFor(async res => {
   const box = $('#reminder');
   box.innerHTML = `<div class="rmIn"><div class="rmHead">🎴 你的練習小卡<small>${rc.source === 'claude' ? '由 Claude 從審定素材中挑選' : '依本次選擇以固定規則組合'}・在你的裝置上產生</small></div>
     <canvas id="rmCv" width="720" height="900"></canvas>
+    <div class="rmCase"><div class="rmCaseHead">📰 真實案例小卡<small>${rc.source === 'claude' ? '由 Claude 從核准案例清單挑選' : '依本次選擇以固定規則挑選'}</small></div>${caseCardHTML(story, rc.case)}</div>
     <div class="rmBtns"><button class="btn" id="rmDl">⬇ 下載小卡（PNG）</button><button class="btn pri" id="rmOk">看本次回顧 ▶</button></div>
     <p class="note">下載只存在你的裝置，不會上傳任何資料；小卡下載與資料分析是兩件不同的事，本 demo 不收集任何資料。</p></div>`;
   box.classList.add('show');

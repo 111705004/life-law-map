@@ -245,7 +245,7 @@ async function storyD(G) {
   G.phoneClose();
   if (!F.respect) {
     const c2 = await choose('你打開手機地圖，看到雅婷的共享定位還開著。', [{ t: '點進去，看她現在在哪' }, { t: '關掉地圖，把共享定位刪掉' }], { logQ: '看到前任的共享定位還開著' });
-    if (c2 === 0) { F.locate = 1; G.meterAdd(15, '被掌握行蹤'); await think('她在校門口的飲料店……我現在過去，應該還來得及。'); }
+    if (c2 === 0) { F.locate = 1; (G.extraCodes = G.extraCodes || []).push('locate'); G.meterAdd(15, '被掌握行蹤'); await think('她在校門口的飲料店……我現在過去，應該還來得及。'); }
     else await think('……算了。');
     await G.note({ story: 'D', scene: 'chase', tags: [F.chase && 'chase', F.wait && 'wait', F.locate && 'locate'] });
   } else return storyDRespect(G, F);
@@ -322,13 +322,13 @@ async function storyDRespect(G, F) {
   await say('kai', '……我也不知道。我就是想知道，還有沒有機會。');
   await say('azhe', '還是我幫你問？我跟她們班的人很熟，請人幫你探一下口風。');
   const c1 = await choose('阿哲說要幫你傳話。', [{ t: '好啊，幫我問問她還有沒有機會' }, { t: '不用了，她已經說得很清楚了' }], { logQ: '朋友說要幫你傳話' });
-  if (c1 === 0) { F.proxy = 1; G.meterAdd(10, '換人傳話'); await say('azhe', '包在我身上。'); await think('……這樣，算不算是我還在聯絡她？'); }
+  if (c1 === 0) { F.proxy = 1; (G.extraCodes = G.extraCodes || []).push('proxy'); G.meterAdd(10, '換人傳話'); await say('azhe', '包在我身上。'); await think('……這樣，算不算是我還在聯絡她？'); }
   else { G.meterAdd(-5); await say('azhe', '也是。那你今天就專心吃雞排，我請。'); }
   cine(false);
   G.setTime('night', '23:10', '週三');
   await narr('晚上十一點。你躺在床上，滑著手機，停在地圖 App。\n雅婷的共享定位，還亮著。');
   const c2 = await choose('你看著那個小點。', [{ t: '點進去，看她現在在哪' }, { t: '關掉地圖，把共享定位刪掉' }], { logQ: '看到前任的共享定位還開著' });
-  if (c2 === 0) { F.locate = 1; G.meterAdd(10, '被掌握行蹤'); await think('她在家。……我到底在幹嘛。'); await narr('你盯著那個小點看了很久，最後還是把它刪掉了。'); }
+  if (c2 === 0) { F.locate = 1; (G.extraCodes = G.extraCodes || []).push('locate'); G.meterAdd(10, '被掌握行蹤'); await think('她在家。……我到底在幹嘛。'); await narr('你盯著那個小點看了很久，最後還是把它刪掉了。'); }
   else await think('……刪掉了。有點痛，但這樣比較好。');
   await G.note({ story: 'D', scene: 'chase', tags: ['respect'] });
   await banner('第一章 完成', '我只是想挽回');
